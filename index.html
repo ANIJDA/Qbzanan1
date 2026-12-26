@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کیوبی زنان و مامایی ۱ — نسخه جامع تعاملی</title>
+
+  <!-- Google Fonts: Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fdf2f8',
+              100: '#fce7f3',
+              200: '#fbcfe8',
+              300: '#f9a8d4',
+              400: '#f472b6',
+              500: '#ec4899',
+              600: '#db2777',
+              700: '#be185d',
+              800: '#9d174d',
+              900: '#831843',
+              950: '#500724',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      line-height: 1.85;
+    }
+
+    /* Isolate LTR medical codes, BP values, formulas inside RTL text */
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-reveal {
+      animation: slideFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.55);
+    }
+
+    /* Lesson content typography & tables */
+    .lesson-html ul {
+      list-style-type: disc;
+      padding-right: 1.25rem;
+      margin-top: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+    .lesson-html li {
+      margin-bottom: 0.35rem;
+    }
+    .lesson-html table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+      overflow: hidden;
+      border-radius: 0.75rem;
+    }
+    .lesson-html th {
+      background-color: rgba(219, 39, 119, 0.1);
+      color: #9d174d;
+      font-weight: 700;
+      text-align: right;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid rgba(219, 39, 119, 0.2);
+    }
+    .dark .lesson-html th {
+      background-color: rgba(219, 39, 119, 0.22);
+      color: #fbcfe8;
+      border-color: rgba(219, 39, 119, 0.35);
+    }
+    .lesson-html td {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      vertical-align: top;
+    }
+    .dark .lesson-html td {
+      border-color: rgba(71, 85, 105, 0.6);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-brand-200 selection:text-brand-900 dark:selection:bg-brand-800 dark:selection:text-brand-100">
+
+  <!-- ==================== TOP STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3">
+      <!-- Row 1: Title + Pomodoro + Dark Mode -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
+              کیوبی زنان و مامایی ۱ — نسخه جامع تعاملی
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
+              دکتر کامران احمدی (برگرفته از بکمن ۲۰۲۴) • تست، درسنامه و مرور سریع
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Pomodoro 25m Timer -->
+          <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2 py-1">
+            <span id="timer-display" class="text-xs sm:text-sm font-bold tabular-nums text-brand-700 dark:text-brand-400 min-w-[44px] text-center" dir="ltr">25:00</span>
+            <button id="timer-toggle" type="button" title="شروع / مکث تایمر پومودورو" class="p-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 hover:text-brand-600 transition">
+              <svg id="timer-icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              <svg id="timer-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/></svg>
+            </button>
+            <button id="timer-reset" type="button" title="ریست تایمر ۲۵ دقیقه‌ای" class="p-1 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-700 hover:text-slate-800 dark:hover:text-white transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+            </button>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button id="theme-toggle" type="button" title="تغییر حالت شب / روز" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Live Stats -->
+      <div class="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">
+            پاسخ‌داده‌شده: <strong id="stat-answered" class="text-slate-900 dark:text-white">۰</strong> / <span id="stat-total">۱۲۴</span>
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60 font-semibold">
+            صحت: <strong id="stat-accuracy">۰٪</strong>
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 font-semibold">
+            غلط: <strong id="stat-wrong">۰</strong>
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50 font-semibold">
+            شک‌دار: <strong id="stat-bookmarked">۰</strong>
+          </span>
+        </div>
+        <div class="w-full sm:w-44 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-gradient-to-l from-brand-600 to-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Row 3: Main 3 Navigation Tabs -->
+      <nav class="mt-3 grid grid-cols-3 gap-1.5 sm:gap-2" role="tablist">
+        <button data-tab="quiz" class="main-tab flex items-center justify-center gap-1.5 py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="truncate">آزمون و تست‌زنی</span>
+        </button>
+        <button data-tab="study" class="main-tab flex items-center justify-center gap-1.5 py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+          <span class="truncate">درسنامه‌ها و مرور</span>
+        </button>
+        <button data-tab="roadmap" class="main-tab flex items-center justify-center gap-1.5 py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>
+          <span class="truncate">نقشه ۲۵ فصل و افزودن</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6">
+
+    <!-- ==================== TAB 1: QUIZ ==================== -->
+    <section id="tab-quiz" class="space-y-4">
+      <!-- Chapter & Filter Controls -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+            <label for="quiz-chapter-select" class="text-xs font-bold text-slate-600 dark:text-slate-400 shrink-0">انتخاب فصل:</label>
+            <select id="quiz-chapter-select" class="w-full sm:w-auto flex-1 max-w-md rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <button id="open-map-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 border border-brand-200/80 dark:border-brand-800/60 hover:bg-brand-100 dark:hover:bg-brand-900/50 text-xs sm:text-sm font-bold transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+            نقشه سوالات
+          </button>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-1.5" id="filter-pills">
+            <button data-filter="all" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition border">همه</button>
+            <button data-filter="unanswered" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition border">نزده (<span id="count-unanswered">۰</span>)</button>
+            <button data-filter="wrong" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition border">غلط‌ها (<span id="count-wrong">۰</span>)</button>
+            <button data-filter="bookmarked" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition border">نشان‌شده / شک‌دار (<span id="count-bookmarked">۰</span>)</button>
+          </div>
+          <button id="reset-chapter-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/60 transition">
+            پاک کردن پاسخ‌های این بخش
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="quiz-empty-state" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-8 sm:p-12 text-center shadow-sm">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h2 class="text-base font-bold text-slate-800 dark:text-white mb-1">سوالی در این فیلتر وجود ندارد!</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">برای مشاهده تست‌ها، فیلتر را روی «همه» قرار دهید.</p>
+        <button id="clear-filter-btn" type="button" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition shadow-sm">نمایش همه سوالات</button>
+      </div>
+
+      <!-- Question Card -->
+      <article id="quiz-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <!-- Card Header -->
+        <div class="px-4 sm:px-6 py-3.5 bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span id="q-counter-badge" class="px-2.5 py-1 rounded-xl bg-brand-600 text-white text-xs font-extrabold shadow-sm">سوال ۱ از ۱۲۴</span>
+            <span id="q-chapter-badge" class="px-2.5 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200/80 dark:border-brand-800/60 text-xs font-bold">فصل ۱ • تست ۱</span>
+            <span id="q-topic-badge" class="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">مبحث</span>
+            <span id="q-source-badge" class="px-2.5 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/50 text-[11px] font-semibold">منبع</span>
+          </div>
+
+          <button id="bookmark-btn" type="button" title="نشان کردن / شک‌دار (کلید B)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+            <svg id="bookmark-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/></svg>
+            <span id="bookmark-text">نشان کردن</span>
+          </button>
+        </div>
+
+        <!-- Card Body -->
+        <div class="p-4 sm:p-6 space-y-5">
+          <h2 id="q-stem" class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50 leading-relaxed sm:leading-loose"></h2>
+
+          <div id="options-container" class="space-y-2.5"></div>
+
+          <!-- Action Row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button id="reveal-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              مشاهده پاسخ بدون انتخاب
+            </button>
+
+            <button id="reset-single-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
+              پاک کردن پاسخ این سوال
+            </button>
+          </div>
+
+          <!-- Instant Detailed Explanation + Linked Full Lesson Box -->
+          <div id="explanation-card" class="hidden rounded-2xl border border-brand-200/90 dark:border-brand-800/70 bg-gradient-to-b from-brand-50/70 to-white dark:from-brand-950/30 dark:to-slate-900 p-4 sm:p-5 space-y-3.5 animate-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-brand-100 dark:border-brand-900/60">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
+                </span>
+                <h3 class="text-sm sm:text-base font-extrabold text-brand-800 dark:text-brand-300">پاسخنامه تشریحی</h3>
+              </div>
+              <span id="explanation-status-badge" class="px-2.5 py-1 rounded-xl text-xs font-bold"></span>
+            </div>
+
+            <!-- Question-specific reasoning -->
+            <div id="explanation-body" class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-200 leading-8 font-medium"></div>
+
+            <!-- Expandable Full Lesson Box (linked via lessonId) -->
+            <div id="linked-lesson-wrapper" class="rounded-xl border border-indigo-200/80 dark:border-indigo-800/60 bg-indigo-50/50 dark:bg-indigo-950/30 overflow-hidden">
+              <button id="toggle-linked-lesson-btn" type="button" class="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-right hover:bg-indigo-100/50 dark:hover:bg-indigo-900/30 transition">
+                <span class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-indigo-800 dark:text-indigo-300">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                  <span>درسنامه کامل این مبحث: <span id="linked-lesson-title"></span></span>
+                </span>
+                <svg id="linked-lesson-chevron" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+              </button>
+              <div id="linked-lesson-content" class="hidden px-4 pb-4 pt-2 border-t border-indigo-200/60 dark:border-indigo-800/50 text-xs sm:text-sm text-slate-700 dark:text-slate-200 lesson-html overflow-x-auto"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer: Navigation -->
+        <div class="px-4 sm:px-6 py-3.5 bg-slate-50/70 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+          <button id="prev-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 font-bold text-xs sm:text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            سوال قبلی
+          </button>
+
+          <div class="hidden md:flex items-center gap-2 text-[11px] text-slate-400 dark:text-slate-500 font-medium">
+            <span>میانبرها:</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-sans">1-4</kbd> گزینه
+            <span>•</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-sans">← / →</kbd> جابجایی
+            <span>•</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-sans">B</kbd> نشان
+          </div>
+
+          <button id="next-btn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-brand-600/20 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            سوال بعدی
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: STUDY & FOLLOW-UP ==================== -->
+    <section id="tab-study" class="hidden space-y-4">
+      <!-- Study Controls -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-3 sm:p-4 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="flex items-center gap-2 sm:w-64">
+          <label for="study-chapter-select" class="text-xs font-bold text-slate-600 dark:text-slate-400 shrink-0">فصل:</label>
+          <select id="study-chapter-select" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+        </div>
+        <div class="relative flex-1">
+          <input id="study-search-input" type="search" placeholder="جستجو در تمام درسنامه‌ها، جداول و نکات Follow-up (مثلاً: GTPAL، پاپ اسمیر، SHARE، گارتنر)..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-100 pr-9 pl-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+        </div>
+      </div>
+
+      <!-- Study Content Container -->
+      <div id="study-content" class="space-y-6"></div>
+    </section>
+
+    <!-- ==================== TAB 3: ROADMAP & IMPORT ==================== -->
+    <section id="tab-roadmap" class="hidden space-y-5">
+      <!-- Import New Chapter JSON Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">افزودن فصل جدید (Import JSON)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              بسته JSON فصل‌های بیشتر را اینجا پیست یا آپلود کنید تا بدون پاک شدن سابقه پاسخ‌دهی شما به اپلیکیشن اضافه شود.
+            </p>
+          </div>
+          <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs font-bold cursor-pointer transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+            انتخاب فایل JSON
+            <input id="import-chapter-file" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+
+        <textarea id="import-chapter-textarea" rows="4" dir="ltr" placeholder='{"questions": [...], "lessons": {...}, "followups": {...}}' class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 text-xs font-mono text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button id="import-chapter-btn" type="button" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            افزودن بسته به اپلیکیشن
+          </button>
+
+          <!-- Backup / Restore / Reset Progress -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="export-progress-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-xs font-bold transition">
+              پشتیبان‌گیری پیشرفت (Export)
+            </button>
+            <label class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-xs font-bold cursor-pointer transition">
+              بازیابی پیشرفت (Import)
+              <input id="import-progress-file" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="reset-all-btn" type="button" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60 hover:bg-rose-100 dark:hover:bg-rose-950/70 text-xs font-bold transition">
+              پاکسازی کل پاسخ‌ها
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 25 Chapters Roadmap Grid -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">نقشه کامل ۲۵ فصل کتاب (۱۰۳۴ تست)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">روی هر فصل فعال کلیک کنید تا مستقیم وارد آزمون آن شوید.</p>
+          </div>
+          <span id="roadmap-summary-badge" class="px-3 py-1 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-800/50 text-xs font-extrabold"></span>
+        </div>
+        <div id="roadmap-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== QUESTION MAP MODAL ==================== -->
+  <div id="map-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-reveal">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">نقشه سوالات</h3>
+          <p id="map-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">برای پرش سریع روی شماره هر تست کلیک کنید</p>
+        </div>
+        <button id="close-map-btn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="px-5 py-2.5 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700"></span> نزده</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> صحیح</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> غلط</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-amber-400 bg-amber-100 dark:bg-amber-900/50"></span> نشان‌شده (شک‌دار)</span>
+      </div>
+      <div id="map-grid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-6 sm:grid-cols-9 md:grid-cols-10 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-md p-5 sm:p-6 shadow-2xl space-y-4 animate-reveal">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="text-base font-extrabold text-slate-900 dark:text-white">تأیید عملیات</h3>
+          <p id="confirm-message" class="text-sm text-slate-600 dark:text-slate-300 mt-1">آیا مطمئن هستید؟</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">انصراف</button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm">تأیید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl"></div>
+
+  <script>
+    /* =========================================================================
+       1. CHAPTER METADATA (25 CHAPTERS - 1034 TOTAL QUESTIONS)
+       ========================================================================= */
+    const CHAPTER_META = [
+      { id: 1, title: "معاینه و مراقبت از سلامت زنان", total: 19 },
+      { id: 2, title: "غربالگری و پیشگیری در زنان", total: 42 },
+      { id: 3, title: "اخلاقیات، مسئولیت و ایمنی بیمار", total: 31 },
+      { id: 4, title: "جنین‌شناسی و آناتومی", total: 32 },
+      { id: 5, title: "فیزیولوژی مادر و جنین", total: 36 },
+      { id: 6, title: "مراقبت‌های قبل از حاملگی و قبل از زایمان", total: 88 },
+      { id: 7, title: "ژنتیک و اختلالات ژنتیک در زنان و مامایی", total: 40 },
+      { id: 8, title: "مراقبت‌های حین زایمان", total: 42 },
+      { id: 9, title: "لیبر غیرطبیعی و نظارت بر جنین", total: 73 },
+      { id: 10, title: "مراقبت‌های فوری از نوزادان", total: 28 },
+      { id: 11, title: "مراقبت‌های بعد از زایمان", total: 31 },
+      { id: 12, title: "خونریزی بعد از زایمان", total: 37 },
+      { id: 13, title: "حاملگی چندقلویی", total: 40 },
+      { id: 14, title: "اختلالات رشد جنین (FGR و ماکروزومی)", total: 33 },
+      { id: 15, title: "پره‌ترم لیبر", total: 32 },
+      { id: 16, title: "خونریزی‌های سه‌ماهه سوم حاملگی", total: 60 },
+      { id: 17, title: "پارگی پیش از موعد پرده‌ها", total: 25 },
+      { id: 18, title: "حاملگی پست‌ترم", total: 26 },
+      { id: 19, title: "حاملگی اکتوپیک و سقط", total: 43 },
+      { id: 20, title: "اختلالات آندوکرین در حاملگی", total: 69 },
+      { id: 21, title: "عوارض گوارشی، کلیوی و جراحی", total: 42 },
+      { id: 22, title: "اختلالات قلبی-عروقی و تنفسی", total: 81 },
+      { id: 23, title: "عوارض هماتولوژیک و ایمنولوژیک حاملگی", total: 31 },
+      { id: 24, title: "بیماری‌های عفونی", total: 60 },
+      { id: 25, title: "اختلالات نورولوژیک و روانپزشکی", total: 31 }
+    ];
+
+    /* =========================================================================
+       2. LESSONS & TABLES (CHAPTERS 1–4)
+       ========================================================================= */
+    const BASE_LESSONS = {
+      // --- Chapter 1 ---
+      L1_1: {
+        chapter: 1,
+        title: "رابطه مؤثر بیمار - پزشک",
+        html: `
+          <p>بهترین نوع ارتباط پزشک و بیمار، ارتباط همراه با <strong>همدلی (Empathy)</strong> و <strong>همدردی (Sympathy)</strong> است که موجب افزایش اعتماد، دقت تشخیص، انعطاف‌پذیری بیمار و رضایت از روند درمان می‌شود.</p>
+          <ul>
+            <li><strong>اختصاص زمان کافی:</strong> در ابتدای ویزیت باید زمان بیشتری به گوش دادن نسبت به صحبت کردن اختصاص داده شود.</li>
+            <li><strong>اجتناب از نصیحت کردن (Advice Giving):</strong> نصیحت کردن اثر منفی بر ارتباط همدلانه دارد و باید از آن پرهیز شود.</li>
+            <li><strong>گوش دادن فعال و بازتابی (Reflective Listening):</strong> پزشک بیمار را به صحبت تحریک کند و در فواصل صحبت، حرف‌های او را تایید نماید.</li>
+            <li><strong>قانون طلایی معاینه:</strong> <span class="ltr-num font-bold">Talk before you touch</span> (صحبت کردن قبل از لمس کردن).</li>
+          </ul>
+        `
+      },
+      L1_2: {
+        chapter: 1,
+        title: "تاریخچه فعالیت جنسی و قانون 5P",
+        html: `
+          <p>هدف از گرفتن تاریخچه جنسی، اجازه دادن به بیمار برای ابراز هویت جنسیتی و گرایش جنسی با رویکرد <strong>بدون قضاوت</strong> و اطمینان از <strong>محرمانگی</strong> (به‌ویژه در نوجوانان) است.</p>
+          <p class="mt-2 font-bold text-brand-700 dark:text-brand-300">اصول 5P در گرفتن تاریخچه جنسی:</p>
+          <ul>
+            <li><strong>Partners:</strong> شرکای جنسی</li>
+            <li><strong>Practices:</strong> نحوه رابطه جنسی</li>
+            <li><strong>Past STIs:</strong> بیماری‌های مقاربتی گذشته</li>
+            <li><strong>Protection:</strong> محافظت در برابر STI و HIV</li>
+            <li><strong>Pregnancy Plans:</strong> برنامه برای بارداری</li>
+          </ul>
+        `
+      },
+      L1_3: {
+        chapter: 1,
+        title: "اصطلاحات و تعاریف افراد دارای تنوع جنسیتی",
+        html: `
+          <ul>
+            <li><strong>Chest Feeding:</strong> شیردادن از قفسه سینه توسط برخی افراد با هویت مردانه (صرف‌نظر از جراحی سینه).</li>
+            <li><strong>Cisgender:</strong> تطابق هویت جنسیتی با جنس ثبت‌شده در بدو تولد.</li>
+            <li><strong>Gender Identity:</strong> درک و احساس درونی فرد از جنسیت خودش.</li>
+            <li><strong>Gender Dysphoria:</strong> رنج و اضطراب شدید ناشی از ناهماهنگی بین هویت جنسی و جنس تولد.</li>
+            <li><strong>Gender Expression:</strong> نحوه ابراز جنسیت از طریق ظاهر، رفتار، پوشش، صدا و حرکات.</li>
+            <li><strong>Transgender:</strong> عدم تطابق هویت جنسیتی با جنس بدو تولد.</li>
+            <li><strong>Transsexual:</strong> آن دسته از افراد ترنسجندر که به دنبال مداخله پزشکی (هورمون‌درمانی و جراحی تطبیق جنسیت) هستند.</li>
+            <li><strong>Gender Nonconforming:</strong> ابراز یا سبک زندگی غیرمنطبق با عرف رایج زن یا مرد (الزاماً به معنای ترنس بودن نیست).</li>
+            <li><strong>Genderqueer / Nonbinary:</strong> خارج از چارچوب دوگانه زن/مرد (نه کاملاً زن و نه کاملاً مرد یا ترکیبی).</li>
+            <li><strong>Gender Fluidity:</strong> سیالیت جنسیتی؛ تغییر و نوسان هویت جنسیتی در طول زمان.</li>
+            <li><strong>Agender:</strong> بدون هیچ هویت جنسیتی.</li>
+            <li><strong>Gender Expansiveness:</strong> طیف وسیع‌تر و انعطاف‌پذیرتر از هویت یا ابراز جنسیتی نسبت به دوگانه سنتی.</li>
+            <li><strong>Transmasculine:</strong> ثبت‌شده به عنوان زن در تولد با تمایل هویتی به سمت مردانگی.</li>
+            <li><strong>Transfeminine:</strong> ثبت‌شده به عنوان مرد در تولد با تمایل هویتی به سمت زنانگی.</li>
+            <li><strong>Sexual Orientation:</strong> فقط جاذبه جنسی را توصیف می‌کند و مستقل از هویت جنسیتی است.</li>
+            <li><strong>Crossdresser / Drag:</strong> پوشیدن لباس جنس متفاوت برای ابراز خود، سرگرمی یا لذت (بدون قصد تغییر جنسیت).</li>
+            <li><strong>They/Them/Their:</strong> ضمایر خنثی برای افراد Nonbinary.</li>
+          </ul>
+        `
+      },
+      L1_4: {
+        chapter: 1,
+        title: "تاریخچه مامایی و قانون GTPAL",
+        html: `
+          <ul>
+            <li><strong>گراویدیتی (G):</strong> تعداد کل دفعات بارداری صرف‌نظر از نتیجه (نولی‌گراوید: هرگز باردار نشده؛ پریمی‌گراوید: اولین بارداری؛ مولتی‌گراوید: بیش از یک بارداری).</li>
+            <li><strong>پاریتی (P):</strong> تعداد زایمان‌های بعد از هفته ۲۰ (زنده یا مرده). <strong>نکته مهم:</strong> دوقلویی تعداد پاریتی را تنها ۱ واحد افزایش می‌دهد! (نولی‌پار: هرگز زایمان نکرده یا بارداری بالای ۲۰ هفته نداشته؛ پریمی‌پار: یک زایمان؛ مولتی‌پار: دو یا بیشتر).</li>
+          </ul>
+          <table>
+            <thead><tr><th>حرف</th><th>معادل</th><th>تعریف دقیق</th></tr></thead>
+            <tbody>
+              <tr><td class="font-bold ltr-num">T</td><td>Term</td><td>تعداد زایمان‌های ترم (<span class="ltr-num">≥ 37</span> هفته)</td></tr>
+              <tr><td class="font-bold ltr-num">P</td><td>Preterm</td><td>تعداد زایمان‌های زودرس (۲۰ تا ۳۶ هفته و ۶ روز)</td></tr>
+              <tr><td class="font-bold ltr-num">A</td><td>Abortion</td><td>سقط خودبه‌خودی، القایی یا حاملگی اکتوپیک (قبل از ۲۰ هفته)</td></tr>
+              <tr><td class="font-bold ltr-num">L</td><td>Living</td><td>تعداد فرزندان زنده فعلی</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      L1_5: {
+        chapter: 1,
+        title: "معاینه با اسپکولوم و معاینه فیزیکی",
+        html: `
+          <ul>
+            <li><strong>لوبریکانت:</strong> معمولاً لازم نیست مگر در دختران قبل بلوغ، زنان یائسه یا تحریک/ضایعه واژن.</li>
+            <li><strong>نحوه ورود اسپکولوم:</strong> با دست غالب، <strong>تیغه‌ها کاملاً بسته و افقی</strong>، سپس هدایت با <strong>زاویه ۴۵ درجه به سمت خلف</strong> همراه با <strong>فشار مختصر و پیوسته به دیواره خلفی/پایین</strong> (پرهیز از فشار به بالا/قدام چون باعث درد می‌شود).</li>
+            <li><strong>عدم مشاهده سرویکس:</strong> شایع‌ترین علت، عمق کافی نرفتن اسپکولوم است. نمونه پاپ‌اسمیر از <strong>Transformation Zone</strong> (اگزوسرویکس و اندوسرویکس) گرفته می‌شود.</li>
+            <li><strong>انواع اسپکولوم:</strong>
+              <ul>
+                <li><strong>Pederson:</strong> تیغه‌های صاف و باریک؛ مناسب زنان <strong>نولی‌پار</strong>، <strong>یائسه</strong> (تنگی/آتروفی واژن) و نوجوانان.</li>
+                <li><strong>Graves:</strong> تیغه‌های پهن‌تر و بلندتر با انحنای بیشتر؛ مناسب زنان <strong>مولتی‌پار</strong> و واژن شل.</li>
+              </ul>
+            </li>
+            <li><strong>پوزیشن معاینه لگن:</strong> <strong>Lithotomy</strong>.</li>
+            <li><strong>معاینه دودستی (Bimanual):</strong> ارزیابی <strong>سرویکس، رحم و تخمدان‌ها (آدنکس‌ها)</strong>.</li>
+          </ul>
+        `
+      },
+
+      // --- Chapter 2 ---
+      L2_1: {
+        chapter: 2,
+        title: "انواع پیشگیری و کرایتریاهای غربالگری",
+        html: `
+          <ul>
+            <li><strong>پیشگیری اولیه (Primary):</strong> حذف یا کاهش ریسک‌فاکتورها قبل از ایجاد بیماری (آموزش سلامت، واکسیناسیون، ترک سیگار، تغذیه، تناسب اندام، رابطه جنسی ایمن).</li>
+            <li><strong>پیشگیری ثانویه (Secondary):</strong> تست‌های غربالگری در افراد بی‌علامت برای تشخیص و درمان زودتر (پاپ‌اسمیر، ماموگرافی، کولونوسکوپی).</li>
+            <li><strong>کرایتریاهای تست غربالگری:</strong> بیماری باید دوره بی‌علامت طولانی داشته باشد، <strong>به اندازه کافی شایع باشد</strong>، در مرحله بی‌علامت قابل درمان باشد و اثر زیادی بر کیفیت/طول عمر داشته باشد. تست باید حساس، اختصاصی، ایمن، مقرون‌به‌صرفه و قابل پذیرش باشد.</li>
+          </ul>
+        `
+      },
+      L2_2: {
+        chapter: 2,
+        title: "واکسیناسیون بالغین و HPV",
+        html: `
+          <table>
+            <thead><tr><th>واکسن</th><th>توصیه و زمان‌بندی</th></tr></thead>
+            <tbody>
+              <tr><td class="font-bold">آنفلوانزا</td><td>از ۱۹ سالگی یک دوز <strong>سالانه</strong> (در فصل آنفلوانزا/پاییز)</td></tr>
+              <tr><td class="font-bold">Tdap / Td</td><td>یک دوز Tdap در هر حاملگی؛ بوستر Td یا Tdap <strong>هر ۱۰ سال</strong></td></tr>
+              <tr><td class="font-bold">MMR</td><td>۱ یا ۲ دوز اگر تولد ۱۹۵۷ میلادی (۱۳۳۵ شمسی) و بعدتر باشد</td></tr>
+              <tr><td class="font-bold">واریسلا (VAR)</td><td><strong>۲ دوز</strong> اگر تولد ۱۹۸۰ میلادی (۱۳۵۸ شمسی) و بعدتر بدون ایمنی باشد</td></tr>
+              <tr><td class="font-bold">زوستر نوترکیب (RZV)</td><td>از <strong>۵۰ سالگی</strong> به بعد <strong>۲ دوز</strong></td></tr>
+              <tr><td class="font-bold">HPV (گارداسیل)</td><td>دختران <strong>۱۱-۱۲ سال</strong> و جبرانی <strong>۱۳-۲۶ سال</strong> (۲ یا ۳ دوز). در ۲۷-۴۵ سال تصمیم مشترک. <strong>در بارداری منع مصرف دارد اما در شیردهی بلامانع است.</strong></td></tr>
+              <tr><td class="font-bold">پنوموکوک</td><td>در <strong>۶۵ سال و بالاتر</strong> (۱ یا ۲ دوز؛ سالیانه نیست)</td></tr>
+              <tr><td class="font-bold">هپاتیت A و B، مننگوکوک، Hib</td><td>بر اساس ریسک‌فاکتور و اندیکاسیون</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      L2_3: {
+        chapter: 2,
+        title: "غربالگری کانسر کولورکتال",
+        html: `
+          <p>سومین علت مرگ سرطانی در زنان (بعد از ریه و پستان). سن غربالگری: ۴۵ تا ۴۹ سال (ریسک متوسط)، ۵۰ تا ۷۵ سال (همه بیماران)، ۷۶ تا ۸۵ سال (انتخابی).</p>
+          <ul>
+            <li><strong>روش انتخابی:</strong> کولونوسکوپی <strong>هر ۱۰ سال</strong>.</li>
+            <li><strong>سایر روش‌ها:</strong> FIT یا HsgFOBT سالانه (۲-۳ نمونه؛ نمونه معاینه انگشتی کافی نیست)، FIT-DNA هر ۱-۳ سال، سیگموئیدوسکوپی هر ۵ سال (یا هر ۱۰ سال + FIT سالانه)، CT کولونوگرافی هر ۵ سال.</li>
+            <li><strong>نکته طلایی:</strong> هر تست غیرکولونوسکوپی مثبت (مثل FIT مثبت) نیازمند <strong>کولونوسکوپی تشخیصی</strong> است.</li>
+          </ul>
+        `
+      },
+      L2_4: {
+        chapter: 2,
+        title: "غربالگری کانسر سرویکس",
+        html: `
+          <ul>
+            <li><strong>زیر ۲۱ سال:</strong> بدون نیاز به غربالگری صرف‌نظر از سن شروع رابطه جنسی (مگر <strong>HIV یا نقص ایمنی</strong>).</li>
+            <li><strong>۲۱ تا ۲۹ سال:</strong> سیتولوژی (پاپ‌اسمیر) به تنهایی <strong>هر ۳ سال</strong> (کوتست HPV زیر ۳۰ سال ممنوع).</li>
+            <li><strong>۳۰ تا ۶۵ سال:</strong> ۱) تست hr-HPV اولیه هر ۵ سال (ارجح)، ۲) Co-test (پاپ‌اسمیر + HPV) هر ۵ سال، ۳) سیتولوژی تنها هر ۳ سال.</li>
+            <li><strong>بالای ۶۵ سال:</strong> در صورت نداشتن سابقه CIN2+/کانسر و داشتن غربالگری منفی کافی (<strong>۳ پاپ‌اسمیر منفی پیاپی</strong> یا <strong>۲ کوتست منفی پیاپی</strong> در ۱۰ سال گذشته که آخری در ۵ سال اخیر بوده)، غربالگری <strong>قطع می‌شود</strong>.</li>
+            <li><strong>پس از هیسترکتومی توتال (با برداشتن سرویکس):</strong> اگر برای علت خوش‌خیم بوده و سابقه ضایعه گرید بالا در ۲۰ سال گذشته نداشته باشد، غربالگری <strong>قطع می‌شود</strong>.</li>
+            <li><strong>موارد استثنا (غربالگری مکرر/سالانه):</strong> ۱) HIV و نقص ایمنی (مانند پیوند کلیه تحت ایمنوساپرسیو ← سالانه)، ۲) مواجهه داخل رحمی با DES، ۳) سابقه CIN2+/AIS/کانسر سرویکس (ادامه تا حداقل ۲۰ سال پس از درمان حتی بالای ۶۵ سال).</li>
+          </ul>
+        `
+      },
+      L2_5: {
+        chapter: 2,
+        title: "غربالگری کانسر پستان",
+        html: `
+          <ul>
+            <li>شایع‌ترین کانسر زنان (۱ در ۸) و دومین علت مرگ سرطانی زنان.</li>
+            <li><strong>معاینه بالینی (CBE):</strong> ۲۵-۳۹ سال هر ۱-۳ سال؛ <span class="ltr-num">≥ 40</span> سال سالانه.</li>
+            <li><strong>ماموگرافی (ریسک متوسط):</strong> شروع از ۴۰ سالگی (نباید قبل ۴۰ شروع یا به بعد ۵۰ موکول شود)، سالانه یا حداقل هر ۲ سال تا حداقل ۷۴ سالگی (بالای ۷۵ تصمیم مشترک).</li>
+            <li><strong>خودآزمایی:</strong> به طور همگانی توصیه نمی‌شود اما آگاهی از پستان (Breast self-awareness) تشویق می‌شود.</li>
+            <li><strong>اندیکاسیون MRI پستان همراه ماموگرافی سالانه:</strong> ریسک مادام‌العمر >۲۰٪ (سابقه خانوادگی قوی) یا حاملین موتاسیون BRCA در خود یا بستگان درجه یک.</li>
+          </ul>
+        `
+      },
+      L2_6: {
+        chapter: 2,
+        title: "غربالگری عفونت‌های مقاربتی (STI)",
+        html: `
+          <table>
+            <thead><tr><th>عفونت</th><th>توصیه غربالگری</th></tr></thead>
+            <tbody>
+              <tr><td class="font-bold">کلامیدیا و گنوره</td><td>تمام زنان فعال جنسی <strong>زیر ۲۵ سال</strong>؛ و زنان ≥۲۵ سال با ریسک‌فاکتور (شریک جدید، شرکای متعدد یا مبتلا به STI). <strong>تکرار ۳ ماه بعد از درمان</strong>.</td></tr>
+              <tr><td class="font-bold">سیفیلیس</td><td>بزرگسالان بی‌علامت پرخطر (<strong>سابقه زندان</strong>، کار جنسی، موقعیت جغرافیایی/نژاد پرخطر).</td></tr>
+              <tr><td class="font-bold">HIV</td><td>تمام زنان ۱۳ تا ۶۴ سال (opt-out) و تمام مراجعین STI.</td></tr>
+              <tr><td class="font-bold">هپاتیت B</td><td>بیش از یک شریک در ۶ ماه اخیر، مراجعه STI، مواد تزریقی، شریک HBsAg مثبت.</td></tr>
+              <tr><td class="font-bold">هپاتیت C</td><td>تمام بزرگسالان بالای ۱۸ سال (مگر شیوع <۰/۱٪).</td></tr>
+              <tr><td class="font-bold">افراد تراجنسیتی</td><td>بر اساس آناتومی (دارای سرویکس زیر ۲۵ سال ← غربالگری روتین کلامیدیا/گنوره).</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      L2_7: {
+        chapter: 2,
+        title: "غربالگری استئوپروز",
+        html: `
+          <ul>
+            <li>شروع تست BMD برای همه زنان از <strong>۶۵ سالگی</strong>.</li>
+            <li><strong>قبل از ۶۵ سالگی در زنان یائسه</strong> دارای ریسک‌فاکتور: سابقه شکستگی شکنندگی (Fragility fracture)، وزن <۵۷ کیلوگرم (۱۲۷ پوند)، علل طبی/دارویی، سابقه شکستگی لگن در والدین، <strong>سیگار کشیدن</strong>، مصرف الکل، آرتریت روماتوئید.</li>
+            <li>تکرار تست معمولاً زودتر از ۲ سال نباشد.</li>
+            <li>پیشگیری: ورزش‌های تحمل وزن، ترک سیگار، کلسیم ۱۰۰۰-۱۲۰۰mg و ویتامین D 600-800 IU (شواهد کافی برای مکمل روتین جهت پیشگیری اولیه شکستگی در ریسک متوسط وجود ندارد).</li>
+          </ul>
+        `
+      },
+      L2_8: {
+        chapter: 2,
+        title: "غربالگری دیابت و جدول کرایتریا",
+        html: `
+          <p><strong>اندیکاسیون:</strong> سن ۴۰-۷۰ سال با اضافه وزن/چاقی؛ یا تمام بزرگسالان با <strong><span class="ltr-num">BMI ≥ 25</span></strong> همراه با ریسک‌فاکتور (کم‌تحرکی، فامیل درجه ۱، نژاد پرخطر، سابقه GDM یا نوزاد >۴kg، فشارخون، <strong><span class="ltr-num">HDL &lt; 35</span></strong> یا <strong><span class="ltr-num">TG &gt; 250</span></strong>، <strong>PCOS</strong>، <span class="ltr-num">HbA1c &gt; 5.7%</span>، آکانتوزیس نیگریکانس، CVD). در صورت منفی بودن تکرار هر ۳ سال.</p>
+          <table>
+            <thead><tr><th>تست</th><th>پره‌دیابت</th><th>دیابت</th></tr></thead>
+            <tbody>
+              <tr><td class="font-bold">FBS (ناشتا)</td><td><span class="ltr-num">100–125 mg/dL</span> (IFG)</td><td><span class="ltr-num">≥ 126 mg/dL</span></td></tr>
+              <tr><td class="font-bold">GTT ۲ ساعته (۷۵ گرم)</td><td><strong><span class="ltr-num">140–199 mg/dL</span> (IGT)</strong></td><td><span class="ltr-num">≥ 200 mg/dL</span></td></tr>
+              <tr><td class="font-bold">HbA1c</td><td><span class="ltr-num">5.7–6.4%</span></td><td><span class="ltr-num">≥ 6.5%</span></td></tr>
+              <tr><td class="font-bold">قند تصادفی + علائم</td><td>—</td><td><span class="ltr-num">≥ 200 mg/dL</span></td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      L2_9: {
+        chapter: 2,
+        title: "تیروئید، لیپیدها، فشار خون و چاقی",
+        html: `
+          <ul>
+            <li><strong>تیروئید:</strong> بر اساس USPSTF غربالگری روتین با TSH در زنان غیرباردار بی‌علامت <strong>توصیه نمی‌شود</strong>.</li>
+            <li><strong>لیپیدها (LDL, HDL, TG):</strong> در زنان ۲۰-۴۵ سال با ریسک افزایش‌یافته CVD توصیه و در زنان <strong>بالای ۴۵ سال</strong> با ریسک افزایش‌یافته به شدت توصیه می‌شود (سابقه CVD زودرس خانوادگی: مرد <۵۰، زن <۶۰). کاهش ۱٪ کلسترول = کاهش ۲٪ بیماری کرونری.</li>
+            <li><strong>فشار خون:</strong> آستانه فشارخون بالا به <strong><span class="ltr-num">130/80 mmHg</span></strong> کاهش یافته است.</li>
+          </ul>
+          <table>
+            <thead><tr><th>مرحله فشارخون</th><th>سیستولیک (mmHg)</th><th>دیاستولیک (mmHg)</th></tr></thead>
+            <tbody>
+              <tr><td>طبیعی</td><td class="ltr-num">&lt; 120</td><td class="ltr-num">&lt; 80</td></tr>
+              <tr><td>افزایش‌یافته (Elevated)</td><td class="ltr-num">120–129</td><td class="ltr-num">&lt; 80</td></tr>
+              <tr><td class="font-bold text-brand-700 dark:text-brand-300">مرحله ۱ (Stage 1)</td><td class="font-bold ltr-num">130–139</td><td class="font-bold ltr-num">80–89 (یا)</td></tr>
+              <tr><td>مرحله ۲ (Stage 2)</td><td class="ltr-num">≥ 140</td><td class="ltr-num">≥ 90 (یا)</td></tr>
+              <tr><td>کریز هیپرتانسیو</td><td class="ltr-num">&gt; 180</td><td class="ltr-num">&gt; 120</td></tr>
+            </tbody>
+          </table>
+          <p class="mt-2"><strong>طبقه‌بندی BMI:</strong> <span class="ltr-num">&lt; 18.5</span> کمبود وزن | <span class="ltr-num">18.5–24.9</span> طبیعی | <span class="ltr-num">25–29.9</span> اضافه‌وزن | <span class="ltr-num">30–34.9</span> چاقی کلاس I | <strong><span class="ltr-num">35–39.9</span> چاقی کلاس II</strong> | <span class="ltr-num">≥ 40</span> چاقی کلاس III (در <span class="ltr-num">BMI &gt; 30</span> ریسک مرگ ۲ برابر می‌شود).</p>
+        `
+      },
+
+      // --- Chapter 3 ---
+      L3_1: {
+        chapter: 3,
+        title: "اخلاق بر پایه اصول (Principle-based Ethics)",
+        html: `
+          <ul>
+            <li><strong>خودمختاری (Autonomy):</strong> حق بیمار برای تصمیم‌گیری بر پایه باورها و ارزش‌های شخصی و رد درمان. <strong>پایه و اساس رضایت آگاهانه</strong> است. نادیده گرفتن آن به نفع بیمار، <strong>پدرسالاری (Paternalism)</strong> نامیده می‌شود.</li>
+            <li><strong>منفعت‌رسانی (Beneficence):</strong> الزام برای ارتقاء رفاه و سلامت و عمل برای بهترین نتیجه ممکن بیمار.</li>
+            <li><strong>اجتناب از ضرررسانی (Nonmaleficence):</strong> پرهیز از آسیب (شامل مهارت و دانش) و پرهیز از تبعیض.</li>
+            <li><strong>عدالت (Justice):</strong> توزیع عادلانه امکانات محدود؛ <strong>پیچیده‌ترین اصل اخلاقی در پزشکی</strong>.</li>
+          </ul>
+        `
+      },
+      L3_2: {
+        chapter: 3,
+        title: "حمایت‌گری / دفاع از بیمار (Advocacy)",
+        html: `
+          <p>حمایت‌گری یعنی ارائه‌دهندگان خدمات سلامت به نمایندگی از بیماران سخن بگویند، به <strong>صدای بیماران</strong> تبدیل شوند، مشکلات را شناسایی کنند و برای تغییر مثبت اقدام نمایند.</p>
+          <p class="mt-1"><strong>هدف اصلی حمایت‌گری:</strong> ارتقاء <strong>عدالت در سلامت (Health Equity)</strong>.</p>
+        `
+      },
+      L3_3: {
+        chapter: 3,
+        title: "شخص تصمیم‌گیرنده، رضایت آگاهانه و مدل SHARE",
+        html: `
+          <ul>
+            <li><strong>شخص تصمیم‌گیرنده:</strong> در درجه اول خود بیمار (گزارش پاتولوژی ترجیحاً به خود بیمار). <strong>ظرفیت (Capacity)</strong> بالینی است و <strong>صلاحیت قانونی (Competence)</strong> با روانپزشک/وکیل/قاضی است. در نبود ظرفیت، اولین جایگزین <strong>وکیل بیمار</strong>، سپس خانواده و در اورژانس موقتاً پزشک است. در مامایی، <strong>مادر</strong> مسئول تصمیم‌گیری برای جنین و نوزاد در اتاق زایمان است.</li>
+            <li><strong>رضایت آگاهانه (Informed Consent):</strong> تبادل اطلاعات و بحث فعال جهت درک متقابل (شامل تشخیص، ماهیت مداخله، جایگزین‌ها، خطرات/منافع و مستندسازی).</li>
+          </ul>
+          <p class="mt-2 font-bold text-brand-700 dark:text-brand-300">مدل ۵ مرحله‌ای SHARE برای تصمیم‌گیری مشترک (SDM):</p>
+          <table>
+            <thead><tr><th>مرحله</th><th>اقدام</th></tr></thead>
+            <tbody>
+              <tr><td class="font-bold ltr-num">S (Seek)</td><td>مشارکت دادن بیمار در تصمیم‌گیری</td></tr>
+              <tr><td class="font-bold ltr-num">H (Help)</td><td>کمک به بررسی و مقایسه روش‌های درمانی</td></tr>
+              <tr><td class="font-bold ltr-num text-brand-700 dark:text-brand-300">A (Assess)</td><td>ارزیابی <strong>ارزش‌ها، خواسته‌ها و ترجیحات بیمار</strong></td></tr>
+              <tr><td class="font-bold ltr-num">R (Reach)</td><td>رسیدن به تصمیم مشترک</td></tr>
+              <tr><td class="font-bold ltr-num">E (Evaluate)</td><td>ارزیابی تصمیم بیمار</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      L3_4: {
+        chapter: 3,
+        title: "امتناع وجدانی و شرایط خاص زنان و زایمان",
+        html: `
+          <ul>
+            <li><strong>امتناع وجدانی (Conscientious Refusal):</strong> امتناع پزشک از انجام درمانی که با باورهای اخلاقی/وجدانی او در تضاد است. <strong>وظایف پزشک:</strong> ارائه اطلاعات دقیق و بی‌طرفانه به روش غیرمستقیم، راهنمایی محترمانه، ارجاع به پزشک دیگر و عدم ممانعت از دسترسی بیمار به مراقبت ایمن.</li>
+            <li><strong>شرایط خاص بارداری:</strong> حقوق و اتونومی <strong>مادر بر جنین ارجحیت دارد</strong>. تا زمانی که مادر ظرفیت تصمیم‌گیری دارد، پزشک نباید برخلاف خواست او مداخله کند (دستور دادگاه یا بستری اجباری ممنوع)؛ بلکه باید دلایل توصیه را شفاف بیان کند، انگیزه‌های بیمار را بررسی کند و ارجاع به مراکز درمانی را ادامه دهد.</li>
+          </ul>
+        `
+      },
+      L3_5: {
+        chapter: 3,
+        title: "رازداری (Confidentiality)",
+        html: `
+          <p>رازداری بخش جدایی‌ناپذیر از احترام به خودمختاری بیمار است. تمام اطلاعات پزشکی بیمار (از جمله HIV، PID، کانسر و جراحی‌ها) محرمانه است و بدون <strong>اجازه خود بیمار</strong> نباید به والدین، همسر یا همکار فاش شود.</p>
+        `
+      },
+      L3_6: {
+        chapter: 3,
+        title: "ایمنی بیمار (Patient Safety)",
+        html: `
+          <ul>
+            <li>در میان اهداف شش‌گانه کیفیت مراقبت، <strong>ایمن بودن (Safe)</strong> در اولویت اول قرار دارد.</li>
+            <li><strong>شایع‌ترین علت حوادث جانبی و عوارض قابل پیشگیری در بیمارستان:</strong> <strong>مشکلات ارتباطی بین عوامل درمانی (و بیمار)</strong> — ۱۰۰٪ امتحانی!</li>
+            <li><strong>مهم‌ترین روش پیشگیری از عفونت بیمارستانی:</strong> <strong>شستشوی صحیح دست‌ها</strong>.</li>
+            <li><strong>دارودهی ایمن:</strong> پرهیز از اختصارات غیراستاندارد، ذکر دلیل دقیق در دستورات PRN، پرهیز از دستور شفاهی جز در اورژانس.</li>
+          </ul>
+        `
+      },
+
+      // --- Chapter 4 ---
+      L4_1: {
+        chapter: 4,
+        title: "جنین‌شناسی گنادها، مجاری تناسلی و ژنیتالیای خارجی",
+        html: `
+          <ul>
+            <li><strong>ژن SRY</strong> روی کروموزوم Y ← تولید TDF ← پسر شدن. <strong>ژن WNT4</strong> در غیاب SRY ← دختر شدن.</li>
+            <li><strong>هیپرپلازی مادرزادی آدرنال (CAH):</strong> کاهش کورتیزول ← افزایش جبرانی آندروژن ← ژنیتالیای مبهم در جنین مؤنث.</li>
+            <li><strong>زمان‌بندی طلایی:</strong> گنادها در <strong>هفته ۷</strong>، ژنیتالیای خارجی در <strong>هفته ۱۲</strong>، تشخیص جنسیت با سونوگرافی شکمی در <strong>هفته ۱۵</strong>.</li>
+            <li><strong>گوبرناکولوم:</strong> در مردان مسیر نزول بیضه؛ در زنان سازنده <strong>لیگامان گرد (Round)</strong> و <strong>لیگامان تخمدانی (Ovarian)</strong>.</li>
+            <li><strong>مجرای مزونفریک (ولف):</strong> در مذکر ← اپیدیدیم، مجرای دفران، مجرای انزالی. در مؤنث دژنره می‌شود.</li>
+            <li><strong>مجرای پارامزونفریک (مولرین):</strong> در مؤنث ← <strong>لوله‌های فالوپ، رحم و قسمت فوقانی واژن</strong> (وابسته به تخمدان نیست).</li>
+            <li><strong>ژنیتالیای خارجی مؤنث:</strong> <strong>توبرکل ژنیتال</strong> ← کلیتوریس (ژنیتالیای خارجی)؛ <strong>چین‌های یوروژنیتال</strong> ← لابیا مینور؛ <strong>چین‌های لابیواسکروتال</strong> ← لابیا ماژور.</li>
+          </ul>
+        `
+      },
+      L4_2: {
+        chapter: 4,
+        title: "لگن واقعی و کاذب، اقطار کنژوگه و انواع لگن",
+        html: `
+          <ul>
+            <li><strong>لینه‌آ ترمینالیس (Linea terminalis):</strong> مرز جداکننده لگن کاذب (بالا) از لگن حقیقی (پایین).</li>
+            <li><strong>اقطار لگن:</strong> <strong>کنژوگه مامایی (Obstetric conjugate)</strong> کمترین قطری است که سر جنین باید عبور کند (نشان‌دهنده کفایت لگن؛ مطلوب <span class="ltr-num">≥ 11 cm</span>) و مستقیماً با معاینه قابل اندازه‌گیری نیست. <strong>کنژوگه دیاگونال</strong> با معاینه قابل اندازه‌گیری است و ۱/۵ تا ۲ سانتی‌متر بزرگ‌تر است: <span class="ltr-num font-bold">Obstetric = Diagonal − (1.5 to 2)</span>. پس حداقل دیاگونال مناسب <span class="ltr-num">12.5–13 cm</span> است.</li>
+          </ul>
+          <table>
+            <thead><tr><th>نوع لگن (Caldwell-Moloy)</th><th>شیوع</th><th>شکل و نکته امتحانی</th></tr></thead>
+            <tbody>
+              <tr><td class="font-bold">ژنیکوئید</td><td>۴۰-۵۰٪ (شایع‌ترین)</td><td>گرد (Round)، استوانه‌ای، بهترین برای زایمان</td></tr>
+              <tr><td class="font-bold">آنتروپوئید</td><td>۲۵٪</td><td>بیضی دراز قدامی-خلفی (Oval-long)، مرتبط با اکسی‌پوت خلفی (OP)</td></tr>
+              <tr><td class="font-bold">آندروئید</td><td>۲۰٪</td><td>گوهی/قلبی (Wedge)، مردانه، افزایش ریسک <strong>CPD</strong></td></tr>
+              <tr><td class="font-bold">پلاتی‌پلوئید</td><td>۲-۵٪</td><td>صاف و پهن (قطر عرضی خیلی بیشتر از قدامی-خلفی)، مستعد <strong>Transverse arrest</strong></td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      L4_3: {
+        chapter: 4,
+        title: "وولو، واژن، لیگامان‌ها، عروق و حالب",
+        html: `
+          <ul>
+            <li><strong>عضلات وولو (روی فاشیای دیافراگم یوروژنیتال):</strong> ۱) پرینه‌آل عرضی سطحی، ۲) بولبوکاورنوس، ۳) ایسکیوکاورنوس. (پوبورکتالیس و کوکسیژیوس جزو این ۳ عضله نیستند).</li>
+            <li><strong>خونرسانی واژن:</strong> شریان واژینال ← شاخه <strong>هیپوگاستریک (ایلیاک داخلی)</strong>.</li>
+            <li><strong>لیگامان‌ها:</strong>
+              <ul>
+                <li><strong>لیگامان پهن (Broad):</strong> حاوی عروق رحمی و <strong>حالب</strong> (شناسایی آن در جراحی لگن حیاتی است).</li>
+                <li><strong>اینفاندیبولوپلویک (Suspensory تخمدان):</strong> اتصال تخمدان به دیواره خلفی شکم/لگن، <strong>حاوی عروق تخمدانی</strong> (در اوفورکتومی قطع می‌شود).</li>
+                <li><strong>یوتروساکرال:</strong> حمایت‌کننده اولیه و اصلی رحم (سرویکس به ساکروم).</li>
+                <li><strong>کاردینال:</strong> زیر شریان رحمی به دو طرف رحم.</li>
+                <li><strong>ساکرواسپاینوس:</strong> ساکروم به خار ایسکیال/ایلیاک — <strong>به رحم متصل نمی‌شود</strong>.</li>
+              </ul>
+            </li>
+            <li><strong>عروق:</strong> شریان تخمدانی <strong>مستقیماً از آئورت شکمی</strong> (ورید راست به IVC، چپ به ورید کلیوی چپ). شریان رحمی شاخه <strong>ایلیاک داخلی (هیپوگاستریک)</strong> است و در سوراخ داخلی سرویکس <strong>از روی حالب عبور می‌کند</strong> (نزدیک‌ترین شریان به حالب؛ ۱۰۰٪ امتحانی).</li>
+          </ul>
+        `
+      },
+      L4_4: {
+        chapter: 4,
+        title: "آنومالی‌های سیستم تولیدمثلی زنان",
+        html: `
+          <ul>
+            <li><strong>کیست گارتنر:</strong> بقایای <strong>مجرای مزونفریک (ولف)</strong>؛ در دیواره جانبی (پروگزیمال لترال) واژن یا داخل لیگامان پهن.</li>
+            <li><strong>سپتوم عرضی واژن:</strong> عدم اتصال قسمت بالایی واژن (از <strong>مجرای پارامزونفریک</strong>) به قسمت پایینی واژن (از <strong>سینوس اوروژنیتال</strong>). تظاهر: آمنوره اولیه، درد لگنی، هماتوکولپوس، توده برجسته تیره داخل واژن با <strong>رینگ هایمن سالم در دیستال</strong>.</li>
+            <li><strong>آنومالی‌های رحمی (مولرین):</strong> <strong>رحم دوتایی (Uterus didelphys)</strong> ← عدم اتصال کامل دو مجرای پارامزونفریک (۲ رحم و ۲ دهانه رحم، ۱ یا ۲ واژن). <strong>رحم دوشاخ (Bicornuate)</strong> ← عدم اتصال در قسمت فوقانی تنه رحم.</li>
+          </ul>
+        `
+      }
+    };
+
+    /* =========================================================================
+       3. FOLLOW-UPS (QUICK REVIEWS FOR CHAPTERS 1–4)
+       ========================================================================= */
+    const BASE_FOLLOWUPS = {
+      1: [
+        "بهترین نوع ارتباط پزشک با بیمار ارتباط همراه با همدلی (Empathy) و همدردی (Sympathy) است.",
+        "نکات مهم در مصاحبه: اختصاص زمان بیشتر برای گوش دادن در ابتدای ویزیت، اجتناب از نصیحت کردن بیمار، Reflective listening و سلام دوستانه.",
+        "قانون طلایی معاینه: صحبت کردن قبل از لمس کردن (Talk before you touch).",
+        "در گرفتن تاریخچه جنسی باید 5P پرسیده شود: Partners, Practices, Past STIs, Protection, Pregnancy Plans.",
+        "تاریخچه مامایی معمولاً به صورت گراویدیتی، پاریتی و سقط (GxPxAx) نشان داده می‌شود.",
+        "قانون GTPAL: T (ترم ≥۳۷ هفته)، P (پره‌ترم ۲۰-۳۶ هفته)، A (سقط/اکتوپیک <۲۰ هفته)، L (فرزند زنده).",
+        "معاینه لگن باید در پوزیشن لیتوتومی (Lithotomy) انجام شود.",
+        "ورود اسپکولوم با تیغه‌های کاملاً بسته و افقی، سپس زاویه ۴۵ درجه به سمت خلف بدون فشار به بالا.",
+        "از اسپکولوم Graves برای زنان مولتی‌پار استفاده می‌شود.",
+        "از اسپکولوم Pederson برای زنان نولی‌پار و یائسه استفاده می‌شود."
+      ],
+      2: [
+        "پیشگیری اولیه = حذف/کاهش ریسک‌فاکتورها (واکسن، ترک سیگار)؛ پیشگیری ثانویه = تست‌های غربالگری در افراد بی‌علامت.",
+        "از ۱۹ سالگی سالانه واکسن آنفلوانزا، هر ۱۰ سال یادآور کزاز-دیفتری، از ۵۰ سالگی ۲ دوز زوستر و در ≥۶۵ سالگی ۱ یا ۲ دوز پنوموکوک تزریق می‌شود.",
+        "واکسن HPV برای دختران ۱۳ تا ۲۶ سال توصیه می‌شود؛ در بارداری منع مصرف دارد ولی در شیردهی بلامانع است.",
+        "غربالگری کانسر کولون با کولونوسکوپی هر ۱۰ سال انجام می‌شود و هر تست غیرکولونوسکوپی مثبت نیاز به کولونوسکوپی دارد.",
+        "غربالگری سرویکس: زیر ۲۱ سال لازم نیست (مگر HIV/نقص ایمنی)؛ ۲۱-۲۹ سال سیتولوژی تنها هر ۳ سال؛ ۳۰-۶۵ سال hr-HPV یا کوتست هر ۵ سال یا سیتولوژی هر ۳ سال.",
+        "ماموگرافی در ریسک متوسط از ۴۰ تا حداقل ۷۴ سالگی (سالانه یا هر ۲ سال)؛ در سابقه خانوادگی پرخطر یا BRCA همراه با MRI پستان.",
+        "کلامیدیا و گنوره: تمام زنان فعال جنسی زیر ۲۵ سال و ≥۲۵ سال با ریسک‌فاکتور؛ تکرار آزمایش ۳ ماه بعد از درمان.",
+        "سیفیلیس در افراد با سابقه زندان یا پرخطر؛ هپاتیت C برای همه بالای ۱۸ سال؛ هپاتیت B در افراد با ریسک‌فاکتور.",
+        "غربالگری استئوپروز (BMD) برای همه زنان از ۶۵ سالگی و قبل از ۶۵ سال در زنان یائسه با ریسک‌فاکتور (شکستگی، سیگار، وزن <۵۷kg).",
+        "غربالگری روتین تیروئید در زنان غیرباردار بی‌علامت توصیه نمی‌شود؛ پروفایل لیپید در زنان بالای ۴۵ سال با ریسک CVD به شدت توصیه می‌شود.",
+        "آستانه فشارخون بالا 130/80 mmHg است؛ مرحله ۱ = 130-139 یا 80-89. در GTT دو ساعته قند 140-199 = IGT."
+      ],
+      3: [
+        "اخلاق بر پایه اصول شامل ۴ اصل است: خودمختاری (Autonomy)، منفعت‌رسانی (Beneficence)، اجتناب از ضرررسانی (Nonmaleficence) و عدالت (Justice).",
+        "رعایت اتونومی اساس رضایت آگاهانه است؛ پیچیده‌ترین اصل اخلاقی در پزشکی عدالت (Justice) است.",
+        "حمایت‌گری (Advocacy) یعنی تبدیل شدن به صدای بیماران با هدف اصلی ارتقاء عدالت در سلامت (Health equity).",
+        "شخص تصمیم‌گیرنده اول خود بیمار و در مرحله بعد وکیل قانونی اوست؛ در مامایی مادر مسئول تصمیم‌گیری برای جنین و نوزاد است.",
+        "مراحل ۵ گانه تصمیم‌گیری مشترک (SHARE): S (مشارکت)، H (بررسی/مقایسه)، A (ارزیابی ارزش‌ها و ترجیحات)، R (تصمیم مشترک)، E (ارزیابی تصمیم).",
+        "در امتناع وجدانی پزشک موظف است اطلاعات دقیق و بی‌طرفانه بدهد و بیمار را به پزشک دیگر ارجاع دهد.",
+        "اطلاعات بیمار محرمانه است و بدون اجازه خود او نباید به خانواده یا همکار فاش شود.",
+        "شایع‌ترین علت حوادث جانبی و عوارض قابل پیشگیری در بیمارستان، مشکلات ارتباطی بین عوامل درمانی است.",
+        "اولویت اول مراقبت ایمنی بیمار (Safe) است و مهم‌ترین روش پیشگیری از عفونت بیمارستانی شستشوی صحیح دست‌هاست."
+      ],
+      4: [
+        "ژن SRY باعث پسر شدن و ژن WNT4 (در غیاب SRY) باعث دختر شدن می‌شود.",
+        "گنادها در هفته ۷، ژنیتالیای خارجی در هفته ۱۲ آشکار می‌شوند و تشخیص جنسیت با سونوگرافی شکمی در هفته ۱۵ است.",
+        "گوبرناکولوم در مؤنث سازنده لیگامان‌های گرد (Round) و تخمدانی (Ovarian) است.",
+        "مجرای مزونفریک (ولف) در مذکر اپیدیدیم، وازدفران و مجرای انزالی را می‌سازد و در مؤنث بقایای آن کیست گارتنر ایجاد می‌کند.",
+        "مجرای پارامزونفریک (مولرین) سازنده لوله‌های فالوپ، رحم و قسمت فوقانی واژن است.",
+        "توبرکل ژنیتال ← کلیتوریس؛ چین‌های یوروژنیتال ← لابیا مینور؛ چین‌های لابیواسکروتال ← لابیا ماژور.",
+        "لگن حقیقی و کاذب با خط لینه‌آ ترمینالیس از هم جدا می‌شوند.",
+        "کنژوگه مامایی ۱/۵ تا ۲ سانتی‌متر از کنژوگه دیاگونال کوتاه‌تر است و حداقل مطلوب آن ۱۱ سانتی‌متر است.",
+        "شایع‌ترین لگن زنان ژنیکوئید (استوانه‌ای) است؛ آندروئید ریسک CPD و پلاتی‌پلوئید ریسک توقف عرضی دارد.",
+        "عضلات وولو: پرینه‌آل عرضی سطحی، بولبوکاورنوس، ایسکیوکاورنوس.",
+        "شریان واژینال و شریان رحمی شاخه هیپوگاستریک (ایلیاک داخلی) هستند؛ شریان تخمدانی مستقیماً از آئورت جدا می‌شود.",
+        "لیگامان اینفاندیبولوپلویک حاوی عروق تخمدانی، یوتروساکرال حمایت‌کننده اصلی رحم، ساکرواسپاینوس بدون اتصال به رحم، و لیگامان پهن حاوی عروق رحمی و حالب است.",
+        "شریان‌های رحمی در محل سوراخ داخلی سرویکس از روی حالب عبور می‌کنند (نزدیک‌ترین شریان به حالب).",
+        "عدم اتصال پارامزونفریک و سینوس اوروژنیتال ← سپتوم عرضی واژن؛ عدم اتصال کامل دو مجرای مولرین ← رحم دوتایی (Uterus didelphys)."
+      ]
+    };
+
+    /* =========================================================================
+       4. COMPLETE 124 QUESTIONS (CHAPTERS 1–4)
+       ========================================================================= */
+    const BASE_QUESTIONS = [
+      // ==================== CHAPTER 1 (19 Questions) ====================
+      { id: "1-1", chapter: 1, num: 1, topic: "رابطه مؤثر بیمار - پزشک", source: "ارتقاء زنان دانشگاه تهران - تیر ۹۸", q: "ارتباط پزشک و بیمار باید چگونه باشد؟", options: ["Combative", "Empathetic", "Judgmental", "Paternalistic"], answer: 1, lessonId: "L1_1", explanation: "بهترین نوع ارتباط پزشک و بیمار همراه با همدلی (Empathy) و همدردی است." },
+      { id: "1-2", chapter: 1, num: 2, topic: "رابطه مؤثر بیمار - پزشک", source: "پرانترنی میان‌دوره - خرداد ۱۴۰۰", q: "برای انجام یک پروژه تحقیقاتی در زمینه آموزش مهارت‌های همدلی (Empathic Communication) و ارتباط خوب پزشک - بیمار پرسشنامه‌ای طراحی شده است. کدامیک از موارد زیر اثر منفی بر این نوع مهارت دارد؟", options: ["اختصاص زمان کافی به بیمار", "ارتباط غیرکلامی (Nonverbal communication)", "نصیحت کردن به بیمار (Advice giving)", "گوش دادن به همراه بازتاب (Reflective listening)"], answer: 2, lessonId: "L1_1", explanation: "از نصیحت کردن بیمار (Advice giving) باید اجتناب کرد چون بر ارتباط همدلانه اثر منفی دارد." },
+      { id: "1-3", chapter: 1, num: 3, topic: "رابطه مؤثر بیمار - پزشک", source: "ارتقاء زنان دانشگاه مشهد - تیر ۱۴۰۳", q: "کدامیک از خصوصیات پزشک، تأثیر منفی برای ارتباط وی با بیمار دارد؟", options: ["اختصاص زمان بیشتر برای گوش دادن نسبت به صحبت کردن در ابتدای ویزیت", "تایید کردن صحبت‌های بیمار در فواصل مصاحبه", "نصیحت کردن بیمار", "ایجاد ارتباط همدلی (Empathy)"], answer: 2, lessonId: "L1_1", explanation: "نصیحت کردن بیمار مانع مشارکت فعال و ارتباط همدلانه می‌شود." },
+      { id: "1-4", chapter: 1, num: 4, topic: "تاریخچه فعالیت جنسی", source: "پره‌تست بکمن ۲۰۲۴", q: "یک خانم ۱۹ ساله برای معاینه سالانه به درمانگاه مراجعه کرده است. کدام اطلاعات به بهترین شکل شما را در مشاوره پیشگیری از بارداری راهنمایی می‌کند؟", options: ["سابقه مامایی بیمار", "سابقه جنسی بیمار", "سابقه خانوادگی بیمار", "سابقه پزشکی بیمار"], answer: 1, lessonId: "L1_2", explanation: "گرفتن تاریخچه جنسی (5P شامل برنامه بارداری، شرکای جنسی، نحوه رابطه و محافظت) بهترین راهنما برای مشاوره پیشگیری از بارداری است." },
+      { id: "1-5", chapter: 1, num: 5, topic: "اصطلاحات افراد دارای تنوع جنسیتی", source: "پره‌تست زنان و مامایی", q: "«الناز»، ۲۷ ساله در تولد به عنوان «مرد» ثبت شده است. او در ملاقات با روانپزشک می‌گوید از نوجوانی احساس می‌کردم بدنم با درونم هماهنگ نیست. سال گذشته درمان هورمونی را شروع کردم و به زودی جراحی تطبیق جنسی خواهم داشت. به شدت می‌خواهم بدنم هم‌راستا با هویتی باشد که از کودکی تجربه کرده‌ام. او ترجیح می‌دهد از ضمائر مؤنث استفاده شود و در فرم‌های پزشکی جنس خود را زن اعلام می‌کند. کدام اصطلاح به دقیق‌ترین شکل وضعیت الناز را توصیف می‌کند؟", options: ["Nonbinary", "Transgender", "Genderqueer", "Transsexual"], answer: 3, lessonId: "L1_3", explanation: "اصطلاح Transsexual برای آن دسته از افراد ترنسجندر به کار می‌رود که به دنبال مداخله پزشکی (هورمون‌درمانی و جراحی) برای تایید جنسیت خود هستند." },
+      { id: "1-6", chapter: 1, num: 6, topic: "اصطلاحات افراد دارای تنوع جنسیتی", source: "پره‌تست زنان و مامایی", q: "ریحانه ۲۱ ساله در تولد به عنوان دختر تعیین شده اما در حال حاضر با نام «رامین» شناخته می‌شود. او در گفتگو با روانپزشک می‌گوید من خودم را کاملاً مرد نمی‌دانم ولی هویتم خیلی به مردانگی نزدیک است و لباس و ظاهر مردانه دارم. کدام اصطلاح بهترین توصیف هویت جنسی ایشان است؟", options: ["Nonbinary", "Transfeminine", "Genderqueer", "Transmasculine"], answer: 3, lessonId: "L1_3", explanation: "Transmasculine به افرادی گفته می‌شود که در تولد زن تعیین شده‌اند اما هویت جنسی‌شان به سمت مرد بودن یا مردانگی تمایل دارد." },
+      { id: "1-7", chapter: 1, num: 7, topic: "اصطلاحات افراد دارای تنوع جنسیتی", source: "پره‌تست زنان و مامایی", q: "«یاسمن» دختری ۹ ساله در تولد به عنوان دختر تعیین شده و خودش را هم دختر می‌داند؛ اما همیشه لباس‌های ساده و اصطلاحاً پسرانه می‌پوشد، علاقه‌ای به عروسک و رنگ‌های صورتی ندارد، در بازی‌های گروهی با پسرها شرکت می‌کند و می‌گوید دخترم ولی دلم نمی‌خواهد آن چیزی باشم که همه از یک دختر انتظار دارند. مشاور مدرسه تأکید می‌کند که یاسمن فقط ابراز متفاوتی از دختر بودن دارد. کدام اصطلاح بهترین توصیف وضعیت «یاسمن» است؟", options: ["Gender dysphoric", "Nonbinary", "Gender Expansive", "Agender"], answer: 2, lessonId: "L1_3", explanation: "Gender Expansiveness بیانگر طیف وسیع‌تر و انعطاف‌پذیرتری از هویت یا ابراز جنسیتی خارج از کلیشه‌های خشک دوگانه است." },
+      { id: "1-8", chapter: 1, num: 8, topic: "اصطلاحات افراد دارای تنوع جنسیتی", source: "پره‌تست زنان و مامایی", q: "فردی به نام سپیده در جلسات مشاوره می‌گوید که من بعضی روزها خودم را بیشتر زن حس می‌کنم و بعضی وقت‌ها مرد و گاهی هم هیچکدام. این حس‌ها در من کاملاً واقعی بوده و ممکن است در طول هفته تغییر کند. کدام گزینه بهترین توصیف برای هویت جنسیتی «سپیده» است؟", options: ["Gender nonconforming", "Genderqueer", "Gender fluid", "Agender"], answer: 2, lessonId: "L1_3", explanation: "Gender fluid (سیالیت جنسیتی) به داشتن هویت‌های جنسیتی مختلف و در نوسان در زمان‌های مختلف اشاره دارد." },
+      { id: "1-9", chapter: 1, num: 9, topic: "اصطلاحات افراد دارای تنوع جنسیتی", source: "پره‌تست زنان و مامایی", q: "«رها» زن ۳۲ ساله بدون مشکل روانپزشکی می‌گوید از کودکی گاهی دوست داشتم لباس مردانه بپوشم نه برای شوخی یا نمایش، فقط چون احساس قدرت بیشتری می‌کردم اما همیشه خود را زن می‌دانم و قصد تغییر جنسیت ندارم. کدام اصطلاح بهترین توصیف رفتار اوست؟", options: ["Genderqueer", "Crossdresser", "Transgender", "Transmasculine"], answer: 1, lessonId: "L1_3", explanation: "Crossdresser برای کسی به کار می‌رود که لباس‌های جنسیتی متفاوت از جنس تولد را برای ابراز خود، سرگرمی یا لذت بپوشد بدون اینکه قصد تغییر جنسیت داشته باشد." },
+      { id: "1-10", chapter: 1, num: 10, topic: "تاریخچه مامایی", source: "امتحان پایان ترم زنان دانشگاه ایران", q: "در مورد خانمی که هرگز زایمان نکرده و بارداری بالاتر از سن سقط نداشته است، از کدام اصطلاح استفاده می‌شود؟", options: ["Nulligravida", "Nullipara", "Primipara", "Primigravida"], answer: 1, lessonId: "L1_4", explanation: "نولی‌پار (Nullipara) به بیماری گفته می‌شود که هرگز زایمان نکرده یا بارداری را تا بالای ۲۰ هفته (سن سقط) ادامه نداده است." },
+      { id: "1-11", chapter: 1, num: 11, topic: "تاریخچه مامایی", source: "پره‌تست بکمن ۲۰۲۴", q: "شما در یک درمانگاه زنان مشغول به کار هستید و یک بیمار ۳۰ ساله را می‌بینید که ۵ بار باردار شده اما فقط ۲ فرزند دارد. او در ۱۶ سالگی سقط جنین و در ۱۷ سالگی حاملگی خارج رحمی (اکتوپیک) داشته است. او بعدها نوزادی در هفته ۳۲ به دنیا آورده که فوت کرده و دوقلوهایی در هفته ۳۶ به دنیا آورد که حالشان خوب است. G و P او چیست؟", options: ["G5P0222", "G5P0322", "G6P0223", "G6P0322"], answer: 0, lessonId: "L1_4", explanation: "۵ بارداری (G5)، زایمان ترم ندارد (T=0)، ۲ زایمان پره‌ترم (دوقلویی یک زایمان حساب می‌شود: P=2)، ۲ سقط/اکتوپیک (A=2)، ۲ فرزند زنده (L=2) ← G5P0222." },
+      { id: "1-12", chapter: 1, num: 12, topic: "تاریخچه مامایی", source: "پره‌تست زنان و مامایی", q: "خانمی با کد G5P3114 به درمانگاه مراجعه کرده است؛ کدامیک از گزینه‌های زیر در مورد سابقه بارداری او صحیح است؟", options: ["۳ بارداری، یک سقط و ۴ فرزند زنده", "۵ بارداری، ۳ زایمان ترم، یک زایمان زودرس، یک سقط و ۴ فرزند زنده", "۵ بارداری، ۳ زایمان زودرس، یک زایمان ترم، یک سقط و ۴ فرزند زنده", "۵ بارداری، ۴ زایمان ترم، یک سقط و ۴ فرزند زنده"], answer: 1, lessonId: "L1_4", explanation: "طبق قانون GTPAL: G=5، T=3، P=1، A=1، L=4." },
+      { id: "1-13", chapter: 1, num: 13, topic: "تاریخچه مامایی", source: "پره‌تست زنان و مامایی", q: "خانمی با سابقه زیر مراجعه کرده است: یک زایمان در هفته ۳۹ با نوزاد مرده، یک زایمان در هفته ۲۸ با نوزاد زنده، یک سقط در هفته ۸، هم‌اکنون در بارداری چهارم است. تاریخچه مامایی بیمار به چه صورت است؟", options: ["G4P1111", "G4P1110", "G4P2111", "G4P1112"], answer: 0, lessonId: "L1_4", explanation: "بارداری چهارم (G4)، یک ترم (T=1)، یک پره‌ترم (P=1)، یک سقط (A=1)، یک فرزند زنده (L=1) ← G4P1111." },
+      { id: "1-14", chapter: 1, num: 14, topic: "معاینه با اسپکولوم", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "نحوه صحیح ورود اسپکولوم به واژن چگونه است؟", options: ["با دهانه بسته و افقی با فشار به دیواره خلفی واژن", "با دهانه بسته و افقی با فشار به دیواره قدامی واژن", "با دهانه نیمه‌باز و افقی با فشار به دیواره خلفی واژن", "با دهانه نیمه‌باز و افقی با فشار به دیواره قدامی واژن"], answer: 0, lessonId: "L1_5", explanation: "اسپکولوم با تیغه‌های کاملاً بسته و افقی وارد شده، با زاویه ۴۵ درجه به خلف هدایت می‌شود و فشار ملایم به دیواره خلفی/پایین وارد می‌شود." },
+      { id: "1-15", chapter: 1, num: 15, topic: "معاینه با اسپکولوم", source: "ارتقاء زنان تیر ۹۳ - مشترک تمام قطب‌ها", q: "برای زنان نولی‌پار و مولتی‌پار به ترتیب از کدام اسپکولوم استفاده می‌شود؟", options: ["Pederson-Pederson", "Graves-Pederson", "Pederson-Graves", "Graves-Graves"], answer: 2, lessonId: "L1_5", explanation: "اسپکولوم باریک Pederson برای نولی‌پار و یائسه، و اسپکولوم پهن‌تر Graves برای مولتی‌پار مناسب است." },
+      { id: "1-16", chapter: 1, num: 16, topic: "معاینه با اسپکولوم", source: "ارتقاء زنان دانشگاه مشهد - تیر ۹۶", q: "خانمی ۴۶ ساله (P6L6 NVD) به علت AUB مراجعه نموده است؛ در معاینه اولیه دیواره‌های واژن شل و پرولاپسه هستند. کدام اسپکولوم جهت معاینه ایشان مناسب‌تر است؟", options: ["هافمن", "موریسون", "گریوز", "پدرسون"], answer: 2, lessonId: "L1_5", explanation: "به علت مولتی‌پار بودن و شل بودن دیواره‌های واژن، اسپکولوم Graves دید بهتری فراهم می‌کند." },
+      { id: "1-17", chapter: 1, num: 17, topic: "معاینه با اسپکولوم", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "کدام اسپکولوم برای معاینه خانم جوانی که به تازگی ازدواج کرده مناسب‌تر است؟", options: ["Medium", "Graves", "Pederson", "Thumb"], answer: 2, lessonId: "L1_5", explanation: "برای زنان نولی‌پار (تازه‌ازدواج‌کرده) اسپکولوم باریک Pederson ارجح است." },
+      { id: "1-18", chapter: 1, num: 18, topic: "معاینه فیزیکی", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "پوزیشن مناسب جهت معاینه ژنیکولوژی کدام است؟", options: ["Supine", "Knee-Chest", "Lithotomy", "Lying on the side"], answer: 2, lessonId: "L1_5", explanation: "معاینه لگن باید در پوزیشن لیتوتومی (Lithotomy) انجام شود." },
+      { id: "1-19", chapter: 1, num: 19, topic: "معاینه فیزیکی", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "معاینه دودستی (Bimanual) جهت معاینه کدام ارگان‌ها است؟", options: ["رحم و آدنکس‌ها", "شکم", "پستان", "رکتوم"], answer: 0, lessonId: "L1_5", explanation: "معاینه دودستی برای ارزیابی سرویکس، رحم و تخمدان‌ها (آدنکس‌ها) به کار می‌رود." },
+
+      // ==================== CHAPTER 2 (42 Questions) ====================
+      { id: "2-1", chapter: 2, num: 1, topic: "انواع پیشگیری", source: "ارتقاء زنان بابل - تیر ۹۴", q: "کدامیک از موارد زیر جزء Primary Prevention است؟", options: ["کولونوسکوپی", "پاپ‌اسمیر", "واکسیناسیون", "ماموگرافی"], answer: 2, lessonId: "L2_1", explanation: "واکسیناسیون پیشگیری اولیه است؛ کولونوسکوپی، پاپ‌اسمیر و ماموگرافی تست غربالگری (پیشگیری ثانویه) هستند." },
+      { id: "2-2", chapter: 2, num: 2, topic: "انواع پیشگیری", source: "ارتقاء زنان همدان و کرمانشاه - تیر ۹۴", q: "خانم ۳۵ ساله با سابقه سرطان در مادر و مادربزرگ که هنوز علامتی از سرطان ندارد، کدامیک به عنوان اقدام پیشگیری اولیه لازم است؟", options: ["ماموگرافی", "پاپ‌اسمیر", "قطع سیگار", "سونوگرافی پستان"], answer: 2, lessonId: "L2_1", explanation: "قطع سیگار با حذف ریسک‌فاکتورها مصداق پیشگیری اولیه است." },
+      { id: "2-3", chapter: 2, num: 3, topic: "انواع پیشگیری", source: "ارتقاء زنان اصفهان - تیر ۹۴", q: "انجام تست سیتولوژی سرویکس و ماموگرافی به ترتیب چه نوع پیشگیری هستند؟", options: ["اولیه - اولیه", "اولیه - ثانویه", "ثانویه - ثانویه", "ثانویه - اولیه"], answer: 2, lessonId: "L2_1", explanation: "هر دو تست غربالگری در افراد بی‌علامت بوده و پیشگیری ثانویه محسوب می‌شوند." },
+      { id: "2-4", chapter: 2, num: 4, topic: "انواع پیشگیری", source: "بورد زنان - شهریور ۱۴۰۰", q: "کدامیک از موارد زیر در دسته پیشگیری ثانویه قرار می‌گیرد؟", options: ["ترک سیگار", "تغذیه و رژیم غذایی سالم", "واکسیناسیون", "ماموگرافی غربالگری"], answer: 3, lessonId: "L2_1", explanation: "ماموگرافی غربالگری پیشگیری ثانویه و سایر گزینه‌ها پیشگیری اولیه هستند." },
+      { id: "2-5", chapter: 2, num: 5, topic: "کرایتریاهای تست‌های غربالگری", source: "پرانترنی میان‌دوره - خرداد ۱۴۰۰", q: "کدامیک از موارد زیر شاخص برای انجام یک تست غربالگری نیست؟", options: ["شیوع بیماری در جمعیت مورد مطالعه کم باشد", "درمان در مرحله بدون علامت بیماری میسر باشد", "مرحله بدون علامت بیماری طولانی باشد", "تست حساس باشد"], answer: 0, lessonId: "L2_1", explanation: "بیماری مورد غربالگری باید به اندازه کافی شایع باشد تا غربالگری آن توجیه شود." },
+      { id: "2-6", chapter: 2, num: 6, topic: "واکسیناسیون", source: "ارتقاء زنان یزد - تیر ۹۴", q: "کدامیک از عبارات زیر در مورد ایمن‌سازی زنان غلط است؟", options: ["هر ۱۰ سال یکبار یادآور کزاز - دیفتری باید تزریق گردد", "در سنین ۴۰ سال و بالاتر باید واکسن پنوموکوک تزریق شود", "از ۱۹ سالگی هر ساله واکسن آنفلوانزا تزریق شود", "در سنین ۶۵ سال و بالاتر واکسن پنوموکوک یکبار تزریق می‌شود"], answer: 1, lessonId: "L2_2", explanation: "واکسن پنوموکوک به صورت روتین در ۶۵ سالگی و بالاتر (۱ یا ۲ دوز) تزریق می‌شود، نه ۴۰ سالگی." },
+      { id: "2-7", chapter: 2, num: 7, topic: "واکسیناسیون", source: "ارتقاء زنان همدان و کرمانشاه - تیر ۹۴", q: "کدامیک از توصیه‌های زیر در مورد واکسیناسیون خانم ۶۷ ساله‌ای با GTT مختل که با رژیم غذایی کنترل شده و فقط جهت کنترل فشارخون روزی ۲ عدد متیل‌دوپا مصرف می‌کند صحیح است؟", options: ["آنفلوانزا سالیانه", "پنوموکوک سالیانه", "هرپس زوستر هر ۱۰ سال", "آبله مرغان فقط یکبار"], answer: 0, lessonId: "L2_2", explanation: "آنفلوانزا سالانه از ۱۹ سالگی توصیه می‌شود. پنوموکوک سالانه نیست، زوستر در ۲ دوز از ۵۰ سالگی است و واریسلا ۲ دوز دارد." },
+      { id: "2-8", chapter: 2, num: 8, topic: "واکسیناسیون", source: "پره‌تست زنان و مامایی", q: "خانم ۵۲ ساله‌ای برای چکاپ مراجعه کرده است. در این سن کدام واکسن باید برای وی تزریق شود؟", options: ["Zoster recombinant", "HPV", "MMR", "Varicella"], answer: 0, lessonId: "L2_2", explanation: "از سن ۵۰ سالگی واکسن زوستر نوترکیب (RZV) در ۲ دوز به واکسن‌های روتین بزرگسالان اضافه می‌شود." },
+      { id: "2-9", chapter: 2, num: 9, topic: "واکسیناسیون", source: "ارتقاء زنان گیلان و مازندران - تیر ۹۶", q: "در مراقبت‌های اولیه و پیشگیری، واکسن HPV را به چه گروه سنی توصیه می‌کنید؟", options: ["۶-۹ سال", "۱۳-۲۶ سال", "۲۶-۴۰ سال", "۴۱-۵۵ سال"], answer: 1, lessonId: "L2_2", explanation: "واکسن HPV به تمام دختران بین ۱۳ تا ۲۶ سال (شروع ایده‌آل ۱۱-۱۲ سال) توصیه می‌شود." },
+      { id: "2-10", chapter: 2, num: 10, topic: "واکسیناسیون", source: "پرانترنی میان‌دوره - خرداد ۱۴۰۰", q: "کدامیک از موارد زیر در مورد ایمنی‌زایی واکسن HPV صحیح است؟", options: ["از نوع پیشگیری ثانویه (Secondary prevention)", "بیشترین ایمنی‌زایی در زنان پس از قرار گرفتن در معرض HPV است", "اثری بر روی کاهش بروز زگیل تناسلی ندارد", "در دوران بارداری منع مصرف دارد"], answer: 3, lessonId: "L2_2", explanation: "واکسن HPV پیشگیری اولیه است، بیشترین اثر آن قبل از مواجهه است، زگیل تناسلی را کاهش می‌دهد و در بارداری منع مصرف دارد (در شیردهی بلامانع)." },
+      { id: "2-11", chapter: 2, num: 11, topic: "واکسیناسیون", source: "پره‌تست بکمن ۲۰۲۴", q: "یک دختر ۱۷ ساله G0 را در فصل بهار معاینه می‌کنید. او پائیز امسال به دانشگاه می‌رود و مادرش می‌خواهد مطمئن شود که واکسیناسیون او کامل است. او در ۶ سالگی آبله مرغان گرفته است. او واکسیناسیون منظمی داشته ولی به دلیل مشکلات مالی از ۱۴ سالگی معاینه سالانه نداشته است. در حال حاضر برای ایشان چه واکسنی را توصیه می‌کنید؟", options: ["واکسن گارداسیل (واکسن HPV)", "واکسن هپاتیت A", "واکسن واریسلا", "واکسن آنفلوانزا"], answer: 0, lessonId: "L2_2", explanation: "گارداسیل تا ۲۶ سال توصیه می‌شود؛ هپاتیت A روتین نیست؛ سابقه آبله مرغان دارد پس واریسلا لازم نیست؛ فصل بهار است و واکسن آنفلوانزا در پائیز تزریق می‌شود." },
+      { id: "2-12", chapter: 2, num: 12, topic: "غربالگری کانسر کولون", source: "ارتقاء زنان شیراز - تیر ۹۳", q: "خانم ۵۰ ساله بدون سابقه بیماری خاصی که سابقه کانسر روده و رکتوم در خانواده نیز ندارد در مورد لزوم کولونوسکوپی با شما مشورت می‌کند. چه توصیه‌ای می‌کنید؟", options: ["نیاز به کولونوسکوپی ندارد", "کولونوسکوپی شود و در صورت طبیعی بودن سالانه تکرار شود", "کولونوسکوپی شود و در صورت طبیعی بودن هر ۱۰ سال تکرار شود", "اکنون و در سن ۵۵ سالگی کولونوسکوپی شود و در صورت طبیعی بودن نیاز به تکرار ندارد"], answer: 2, lessonId: "L2_3", explanation: "روش انتخابی غربالگری کانسر کولورکتال، کولونوسکوپی هر ۱۰ سال یکبار است." },
+      { id: "2-13", chapter: 2, num: 13, topic: "غربالگری کانسر کولون", source: "پره‌تست زنان و مامایی", q: "خانم ۵۸ ساله‌ای با تست ایمنوهیستوشیمی مدفوع (FIT) مثبت مراجعه کرده است. بیمار بی‌علامت است؛ اقدام بعدی کدام است؟", options: ["تکرار FIT", "CT-کولونوگرافی", "کولونوسکوپی", "سیگموئیدوسکوپی Flexible"], answer: 2, lessonId: "L2_3", explanation: "هر نتیجه مثبت در روش‌های غربالگری غیر از کولونوسکوپی نیازمند انجام کولونوسکوپی تشخیصی است." },
+      { id: "2-14", chapter: 2, num: 14, topic: "غربالگری کانسر سرویکس", source: "پرانترنی میان‌دوره - آبان ۹۶", q: "در خانم ۱۷ ساله‌ای که ۳ سال قبل ازدواج کرده است انجام پاپ‌اسمیر از چه زمانی توصیه می‌گردد؟", options: ["۱۸ سالگی", "۲۱ سالگی", "۳۰ سالگی", "بعد از اولین زایمان"], answer: 1, lessonId: "L2_4", explanation: "افراد زیر ۲۱ سال صرف‌نظر از سن شروع رابطه جنسی نیازی به غربالگری ندارند (مگر HIV یا نقص ایمنی)." },
+      { id: "2-15", chapter: 2, num: 15, topic: "غربالگری کانسر سرویکس", source: "دستیاری - تیر ۱۴۰۰", q: "یک خانم ۲۵ ساله بدون سابقه بیماری خاص و کانسر در خود و خانواده‌اش جهت انجام تست‌های روتین غربالگری مراجعه می‌کند؛ انجام کدام تست زیر لازم است؟", options: ["پاپ‌اسمیر هر ۳ سال", "ماموگرافی", "خون مخفی در مدفوع", "نیاز به غربالگری ندارد"], answer: 0, lessonId: "L2_4", explanation: "در گروه سنی ۲۱ تا ۲۹ سال غربالگری با سیتولوژی (پاپ‌اسمیر) به تنهایی هر ۳ سال توصیه می‌شود." },
+      { id: "2-16", chapter: 2, num: 16, topic: "غربالگری کانسر سرویکس", source: "پره‌تست زنان و مامایی", q: "خانم ۲۸ ساله‌ای برای چکاپ سالانه مراجعه کرده است. سابقه بیماری خاصی ندارد و از نظر ایمنی سالم است. آخرین پاپ‌اسمیر او ۳ سال قبل انجام شده و طبیعی بوده است؛ بهترین اقدام چیست؟", options: ["انجام تست HPV به تنهایی", "انجام پاپ‌اسمیر و HPV (Co-testing)", "انجام پاپ‌اسمیر به تنهایی", "عدم نیاز به غربالگری تا ۳۰ سالگی"], answer: 2, lessonId: "L2_4", explanation: "در سن ۲۱ تا ۲۹ سال، هر ۳ سال یکبار پاپ‌اسمیر به تنهایی انجام می‌شود (کوتست زیر ۳۰ سال انجام نمی‌شود)." },
+      { id: "2-17", chapter: 2, num: 17, topic: "غربالگری کانسر سرویکس", source: "پرانترنی میان‌دوره - اردیبهشت ۹۷", q: "خانم ۳۲ ساله با جواب پاپ‌اسمیر و HPV مراجعه کرده است که هر دو منفی بوده است. کدام گزینه در مورد ادامه غربالگری ایشان صحیح است؟", options: ["غربالگری با کوتست، ۵ سال بعد", "غربالگری سالانه با تست HPV", "سیتولوژی سالانه", "Co-test سالانه"], answer: 0, lessonId: "L2_4", explanation: "در سنین ۳۰ تا ۶۵ سال کوتست سیتولوژی و HPV هر ۵ سال یکبار انجام می‌شود." },
+      { id: "2-18", chapter: 2, num: 18, topic: "غربالگری کانسر سرویکس", source: "پره‌تست زنان و مامایی", q: "خانم ۳۵ ساله‌ای بدون سابقه بیماری خاص برای غربالگری سرطان سرویکس مراجعه کرده است. بهترین اقدام غربالگری در حال حاضر چیست؟", options: ["پاپ‌اسمیر هر سال", "تست HPV پرخطر هر ۳ سال", "Co-test (پاپ‌اسمیر + HPV) هر ۵ سال", "نیازی به غربالگری تا ۴۰ سالگی ندارد"], answer: 2, lessonId: "L2_4", explanation: "در گروه سنی ۳۰ تا ۶۵ سال، Co-test هر ۵ سال (یا hr-HPV هر ۵ سال یا سیتولوژی هر ۳ سال) استاندارد است." },
+      { id: "2-19", chapter: 2, num: 19, topic: "غربالگری کانسر سرویکس", source: "پره‌تست زنان و مامایی", q: "خانم ۵۵ ساله‌ای که ۱۰ سال قبل تحت هیسترکتومی توتال (شامل برداشتن سرویکس) قرار گرفته برای غربالگری سرطان سرویکس مراجعه کرده است. ایشان هیچ سابقه‌ای از کانسر سرویکس و ضایعه پیش‌سرطانی گرید بالا در سرویکس ندارد؛ بهترین اقدام کدام است؟", options: ["پاپ‌اسمیر به تنهایی", "تست HPV به تنهایی", "انجام Co-test", "نیازی به غربالگری ندارد"], answer: 3, lessonId: "L2_4", explanation: "پس از هیسترکتومی توتال بدون سابقه ضایعه پیش‌سرطانی گرید بالا یا کانسر در ۲۰ سال گذشته، غربالگری قطع می‌شود." },
+      { id: "2-20", chapter: 2, num: 20, topic: "غربالگری کانسر سرویکس", source: "ارتقاء زنان - تیر ۱۴۰۰", q: "در خانم ۶۷ ساله در صورت وجود کدامیک از موارد زیر می‌توان غربالگری کانسر سرویکس را متوقف کرد؟", options: ["۲ بار غربالگری سیتولوژی منفی قبلی به صورت متوالی داشته باشد", "غربالگری با توجه به سن متوقف می‌گردد", "۲ بار غربالگری Co-test منفی متوالی در ۱۰ سال گذشته داشته باشد که جدیدترین آن طی ۵ سال اخیر باشد", "در هر صورت حداقل تا ۷۴ سالگی ادامه می‌یابد"], answer: 2, lessonId: "L2_4", explanation: "شرط توقف بالای ۶۵ سال: ۳ پاپ‌اسمیر منفی متوالی یا ۲ Co-test منفی متوالی در ۱۰ سال گذشته (آخری در ۵ سال اخیر) و نبود سابقه ضایعه گرید بالا." },
+      { id: "2-21", chapter: 2, num: 21, topic: "غربالگری کانسر سرویکس", source: "پرانترنی میان‌دوره - آذر ۱۴۰۱", q: "در یک خانم ۱۸ ساله دارای فعالیت جنسی در کدامیک از موارد زیر غربالگری کانسر سرویکس ضروری است؟", options: ["شروع فعالیت جنسی از ۵ سال قبل", "داشتن شرکای جنسی متعدد", "ابتلا به عفونت HIV", "مصرف طولانی‌مدت OCP"], answer: 2, lessonId: "L2_4", explanation: "زیر ۲۱ سال غربالگری فقط در مبتلایان به HIV یا نقص ایمنی ضروری است." },
+      { id: "2-22", chapter: 2, num: 22, topic: "غربالگری کانسر سرویکس", source: "پره‌تست زنان و مامایی", q: "خانم ۳۲ ساله‌ای مبتلا به HIV و تحت درمان با داروهای ضدویروسی است. آخرین پاپ‌اسمیر او طبیعی بوده است. در مورد برنامه غربالگری چه اقدامی مناسب‌تر است؟", options: ["انجام پاپ‌اسمیر هر ۳ سال", "انجام غربالگری در فواصل کوتاه‌تر از معمول", "انجام تست HPV پرخطر هر ۵ سال", "انجام Co-test هر ۵ سال"], answer: 1, lessonId: "L2_4", explanation: "بیماران مبتلا به HIV یا نقص ایمنی نیاز به غربالگری در فواصل کوتاه‌تر (معمولاً سالانه) دارند." },
+      { id: "2-23", chapter: 2, num: 23, topic: "غربالگری کانسر پستان", source: "ارتقاء زنان شیراز - تیر ۹۲", q: "خانم ۵۵ ساله با یائسگی ۴ ساله جهت مشاوره و کنترل مراجعه کرده است. انجام کدام تست غربالگری به صورت سالانه ضروری است؟", options: ["کولونوسکوپی", "ماموگرافی", "پاپ‌اسمیر", "TSH"], answer: 1, lessonId: "L2_5", explanation: "ماموگرافی از ۴۰ سالگی به صورت سالانه یا هر ۲ سال تا حداقل ۷۴ سالگی توصیه می‌شود." },
+      { id: "2-24", chapter: 2, num: 24, topic: "غربالگری کانسر پستان", source: "ارتقاء زنان همدان و کرمانشاه - تیر ۹۶", q: "خانم ۵۲ ساله منوپوز از ۲ سال قبل جهت کنترل و چک‌آپ مراجعه کرده است. کدام گزینه در مورد غربالگری وی صحیح است؟", options: ["FBS سالیانه", "پروفایل چربی سالیانه", "TSH سالیانه", "ماموگرافی هر سال یا هر ۲ سال"], answer: 3, lessonId: "L2_5", explanation: "ماموگرافی حداقل هر ۲ سال یکبار یا سالانه از ۴۰ تا حداقل ۷۴ سالگی انجام می‌شود." },
+      { id: "2-25", chapter: 2, num: 25, topic: "غربالگری کانسر پستان", source: "پره‌تست زنان و مامایی", q: "خانم ۴۵ ساله‌ای با سابقه سرطان پستان در مادرش مراجعه کرده است. کدام روش غربالگری سرطان پستان برای ایشان مناسب‌تر است؟", options: ["ماموگرافی هر یک یا ۲ سال", "ماموگرافی به همراه MRI", "معاینه بالینی سالانه پستان توسط پزشک", "معاینه ماهانه پستان توسط خود بیمار"], answer: 1, lessonId: "L2_5", explanation: "در زنان با سابقه خانوادگی پرخطر یا حاملین BRCA علاوه بر ماموگرافی سالانه، انجام MRI پستان توصیه می‌گردد." },
+      { id: "2-26", chapter: 2, num: 26, topic: "عفونت‌های مقاربتی (STI)", source: "پره‌تست بکمن ۲۰۲۴", q: "یک خانم ۱۹ ساله G0 برای معاینه سالیانه به درمانگاه زنان مراجعه کرده است. آخرین قاعدگی او هفته قبل بوده است. او هر ۲۸ روز یکبار قاعدگی منظمی دارد که ۴ روز طول می‌کشد. او به مدت ۳ سال یک شریک جنسی داشته است و به طور منظم از کاندوم استفاده می‌کند. بیمار هیچ دارویی مصرف نمی‌کند و در حال حاضر نگرانی زنان و زایمان ندارد. در طی این ویزیت چه آزمایشی را به بیمار توصیه می‌کنید؟", options: ["تست پاپ‌اسمیر", "کشت گنوکوک و کلامیدیا", "تست پاپ‌اسمیر و کشت گنوکوک و کلامیدیا", "تست حاملگی"], answer: 1, lessonId: "L2_6", explanation: "تمام زنان فعال جنسی زیر ۲۵ سال (حتی با رفتار جنسی ایمن) باید از نظر گنوکوک و کلامیدیا غربالگری شوند؛ پاپ‌اسمیر زیر ۲۱ سال لازم نیست و تاخیر قاعدگی هم ندارد." },
+      { id: "2-27", chapter: 2, num: 27, topic: "عفونت‌های مقاربتی (STI)", source: "پره‌تست زنان و مامایی", q: "خانم ۳۱ ساله‌ای فعال از نظر جنسی و بی‌علامت مراجعه کرده است. او به تازگی پارتنر جدیدی دارد. کدام غربالگری را برای او پیشنهاد می‌کنید؟", options: ["کلامیدیا و گنوره", "سیفیلیس", "HSV", "HIV"], answer: 0, lessonId: "L2_6", explanation: "در زنان فعال جنسی ۲۵ سال و بالاتر که شریک جنسی جدید دارند، غربالگری کلامیدیا و گنوره اندیکاسیون دارد." },
+      { id: "2-28", chapter: 2, num: 28, topic: "عفونت‌های مقاربتی (STI)", source: "پره‌تست زنان و مامایی", q: "خانم ۳۰ ساله‌ای بعد از درمان عفونت کلامیدیایی مراجعه کرده است. او بی‌علامت است. برای پیگیری چه اقدامی باید انجام داد؟", options: ["تکرار آزمایش بلافاصله بعد از درمان", "تکرار آزمایش ۳ ماه بعد از درمان", "تکرار آزمایش ۱۲ ماه بعد از درمان", "نیازی به پیگیری نیست"], answer: 1, lessonId: "L2_6", explanation: "پس از درمان عفونت کلامیدیا یا گنوره، حدود ۳ ماه بعد باید آزمایش جهت بررسی عفونت مجدد تکرار شود." },
+      { id: "2-29", chapter: 2, num: 29, topic: "عفونت‌های مقاربتی (STI)", source: "پره‌تست زنان و مامایی", q: "خانم ۳۶ ساله بی‌علامت که به تازگی از زندان آزاد گردیده است برای چکاپ مراجعه کرده است. کدام غربالگری را توصیه می‌کنید؟", options: ["HIV", "HSV", "سیفیلیس", "هپاتیت B"], answer: 2, lessonId: "L2_6", explanation: "سابقه زندان یکی از اندیکاسیون‌های اصلی غربالگری سیفیلیس در افراد بی‌علامت است." },
+      { id: "2-30", chapter: 2, num: 30, topic: "غربالگری استئوپروز", source: "ارتقاء زنان شیراز - تیر ۹۸", q: "به کدام گروه از بیماران در دوران یائسگی بررسی تراکم استخوان توصیه می‌شود؟", options: ["زنان بین ۵۰ تا ۶۰ سال", "زنانی که HRT دریافت نمی‌کنند", "زنان با سابقه شکستگی استخوان", "زنانی که مکمل کلسیم و ویتامین D دریافت نکرده‌اند"], answer: 2, lessonId: "L2_7", explanation: "زنان یائسه زیر ۶۵ سال با ریسک‌فاکتور از جمله سابقه شکستگی ناشی از ضعف استخوان (Fragility fracture) باید BMD انجام دهند." },
+      { id: "2-31", chapter: 2, num: 31, topic: "غربالگری استئوپروز", source: "پرانترنی میان‌دوره - خرداد ۱۴۰۳", q: "در کدامیک از موارد زیر در زنان یائسه قبل از سن ۶۵ سال باید ارزیابی دانسیته استخوان انجام شود؟", options: ["زنان با BMI بالا", "بیماران دیابتی", "زنان سیگاری", "مبتلایان به هیپرتانسیون"], answer: 2, lessonId: "L2_7", explanation: "سیگار کشیدن (و وزن پایین زیر ۵۷ کیلوگرم) از اندیکاسیون‌های سنجش تراکم استخوان قبل از ۶۵ سال در زنان یائسه است." },
+      { id: "2-32", chapter: 2, num: 32, topic: "غربالگری دیابت", source: "ارتقاء زنان - مرداد ۱۴۰۴", q: "در کدامیک از موارد زیر غربالگری دیابت در زنان غیرباردار توصیه می‌شود؟", options: ["سن بالای ۳۵ سال", "BMI بیشتر از ۲۵", "HDL بیشتر از 35 mg/dL", "TG مساوی یا بیشتر از 150 mg/dL"], answer: 1, lessonId: "L2_8", explanation: "غربالگری دیابت در بزرگسالان با BMI ≥ 25 دارای ریسک‌فاکتور (از جمله HDL < 35 یا TG > 250) و افراد ۴۰ تا ۷۰ ساله با اضافه وزن/چاقی توصیه می‌شود." },
+      { id: "2-33", chapter: 2, num: 33, topic: "غربالگری دیابت", source: "ارتقاء زنان شیراز - مرداد ۱۴۰۳", q: "برای خانم ۱۹ ساله با علائم تخمدان پلی‌کیستیک آزمایش قند ۲ ساعته با ۷۵ گرم گلوکز انجام شده است. در زمان ۱۲۰ دقیقه سطح گلوکز خون 175 mg/dL می‌باشد. نتیجه آزمایش را چگونه تفسیر می‌کنید؟", options: ["Impaired glucose tolerance", "Diabetes mellitus", "Insulin resistance", "Severe insulin resistance"], answer: 0, lessonId: "L2_8", explanation: "طبق جدول کرایتریای دیابت، قند ۲ ساعته بین 140 تا 199 mg/dL به عنوان اختلال تحمل گلوکز (Impaired glucose tolerance / پره‌دیابت) تفسیر می‌شود." },
+      { id: "2-34", chapter: 2, num: 34, topic: "غربالگری بیماری‌های تیروئید", source: "پره‌تست زنان و مامایی", q: "زن ۵۲ ساله‌ای بی‌علامت و بدون سابقه بیماری تیروئید و غیرباردار برای چکاپ سالیانه مراجعه کرده است. در معاینه فیزیکی مشکلی ندارد. پزشک قصد دارد به صورت روتین سطح TSH را اندازه‌گیری نماید. کدام گزینه صحیح است؟", options: ["برای تمام زنان بالای ۵۰ سال، غربالگری TSH توصیه می‌شود", "غربالگری در زنان غیرباردار بی‌علامت توصیه نمی‌شود", "در تمام زنان حتی بی‌علامت غربالگری TSH توصیه می‌شود", "غربالگری با TSH توصیه شده و هر ۵ سال آن را تکرار می‌کنیم"], answer: 1, lessonId: "L2_9", explanation: "بر اساس توصیه USPSTF غربالگری روتین تیروئید در زنان غیرباردار بی‌علامت توصیه نمی‌شود." },
+      { id: "2-35", chapter: 2, num: 35, topic: "غربالگری لیپیدها", source: "ارتقاء زنان اصفهان - تیر ۹۶", q: "زن ۴۵ ساله‌ای جهت آزمایشات دوره‌ای مراجعه نموده است. سابقه بیماری قلبی در خانواده را می‌دهد. کدام بررسی را برای وی انجام می‌دهید؟", options: ["لیپید پروفایل", "TSH", "دانسیته استخوان", "کراتینین"], answer: 0, lessonId: "L2_9", explanation: "در زنان بالای ۴۵ سال با خطر افزایش‌یافته بیماری‌های قلبی-عروقی، غربالگری پروفایل لیپید به شدت توصیه می‌شود." },
+      { id: "2-36", chapter: 2, num: 36, topic: "فشار خون", source: "پره‌تست زنان و مامایی", q: "آستانه فشار خون بالا کدامیک از موارد زیر است؟", options: ["140/90 mmHg", "135/85 mmHg", "130/80 mmHg", "120/70 mmHg"], answer: 2, lessonId: "L2_9", explanation: "آستانه تعریف فشارخون بالا از 140/90 به 130/80 mmHg کاهش یافته است." },
+      { id: "2-37", chapter: 2, num: 37, topic: "فشار خون", source: "پره‌تست زنان و مامایی", q: "خانم ۵۵ ساله‌ای با فشار خون 136/84 mmHg مراجعه کرده است؛ فشار خون این بیمار در چه مرحله‌ای قرار دارد؟", options: ["مرحله ۱ فشارخون", "مرحله ۲ فشارخون", "فشارخون افزایش‌یافته", "فشارخون طبیعی"], answer: 0, lessonId: "L2_9", explanation: "فشار سیستولیک 130 تا 139 یا دیاستولیک 80 تا 89 mmHg در دسته «مرحله ۱ فشارخون» قرار می‌گیرد." },
+      { id: "2-38", chapter: 2, num: 38, topic: "چاقی", source: "امتحان درون دانشگاهی", q: "خانمی با BMI برابر با ۳۶ مراجعه کرده است. این بیمار در چه گروهی قرار دارد؟", options: ["بالای وزن طبیعی (Overweight)", "چاقی کلاس I", "چاقی کلاس II", "چاقی کلاس III"], answer: 2, lessonId: "L2_9", explanation: "BMI بین 35 تا 39.9 در گروه چاقی کلاس II قرار دارد." },
+      { id: "2-39", chapter: 2, num: 39, topic: "سوالات ترکیبی غربالگری", source: "پره‌تست بکمن ۲۰۲۴", q: "خانم ۴۶ ساله G3P2012 بعد از بستن لوله‌های رحمی برای معاینه سالانه مراجعه نموده است. سابقه پزشکی منفی و پریودهای منظم دارد. سیگار نمی‌کشد اما ۴ تا ۵ بار در هفته با شام یک لیوان شراب می‌نوشد. سابقه خانوادگی هیپرتانسیون و دیابت در هر دو والدین و حمله قلبی برادرش در ۴۵ سالگی است. آخرین تست پاپ‌اسمیر او ۲ سال قبل طبیعی بوده و هرگز ماموگرافی انجام نداده است. BMI=30 و معاینه طبیعی است. چه توصیه‌ای به او می‌کنید؟", options: ["ماموگرافی، کولونوسکوپی، پاپ‌اسمیر", "ماموگرافی، پروفایل لیپید", "ماموگرافی، پروفایل لیپید، پاپ‌اسمیر", "پروفایل لیپید، کولونوسکوپی، پاپ‌اسمیر"], answer: 1, lessonId: "L2_5", explanation: "پاپ‌اسمیر ۲ سال پیش طبیعی بوده (هر ۳ سال) پس الان لازم نیست؛ کولونوسکوپی در این کیس بکمن از ۵۰ سالگی در نظر گرفته شده؛ ماموگرافی از ۴۰ سالگی و پروفایل لیپید (به‌ویژه با سابقه حمله قلبی برادر در ۴۵ سالگی) لازم است." },
+      { id: "2-40", chapter: 2, num: 40, topic: "سوالات ترکیبی غربالگری", source: "پره‌تست بکمن ۲۰۲۴", q: "خانم ۴۰ ساله G2P2 که در ۳۸ سالگی به علت فیبروم رحمی تحت توتال هیسترکتومی قرار گرفته، برای معاینه سالانه مراجعه کرده است. هیپرتانسیون و دیابت کنترل‌نشده دارد. پدر و برادرش هر دو در دهه ۴۰ دچار حمله قلبی شده‌اند. سابقه 30 pack-year سیگار دارد. BP=150/94 و BMI=35 است. توصیه شما چیست؟", options: ["پاپ‌اسمیر، ماموگرافی، غربالگری چربی خون", "پاپ‌اسمیر، ماموگرافی", "ماموگرافی، غربالگری چربی خون و ترک سیگار", "ماموگرافی، غربالگری چربی خون، غربالگری تیروئید"], answer: 2, lessonId: "L2_9", explanation: "پس از هیسترکتومی توتال به علت خوش‌خیم (فیبروم)، پاپ‌اسمیر لازم نیست؛ تیروئید روتین توصیه نمی‌شود؛ ماموگرافی (۴۰ سالگی)، چربی خون زودهنگام (سابقه CVD زودرس و HTN/DM) و ترک سیگار ضروری است." },
+      { id: "2-41", chapter: 2, num: 41, topic: "سوالات ترکیبی غربالگری", source: "پره‌تست بکمن ۲۰۲۴", q: "خانم ۷۰ ساله با سلامت خوب، G3P3، ۲۰ سال یائسه. در گذشته پاپ‌اسمیرهای همیشه طبیعی و منظم به همراه ماموگرافی داشته اما به دلیل نگهداری از همسرش بیش از ۵ سال است به پزشک مراجعه نکرده است. سابقه HTN/DM/سیگار/الکل ندارد. فشارخون 128/84، قد ۱۶۲/۵ و وزن ۵۰ کیلوگرم است و جز واژینیت آتروفیک نکته خاصی ندارد. توصیه شما چیست؟", options: ["کولونوسکوپی، واکسن پنوموکوک، غربالگری چربی خون، پاپ‌اسمیر", "ماموگرافی، سنجش تراکم استخوان، واکسن پنوموکوک، غربالگری چربی خون، پاپ‌اسمیر", "ماموگرافی، سنجش تراکم استخوان، کولونوسکوپی، غربالگری چربی خون، پاپ‌اسمیر", "ماموگرافی، سنجش تراکم استخوان، کولونوسکوپی، واکسن پنوموکوک، غربالگری چربی خون"], answer: 3, lessonId: "L2_4", explanation: "بالای ۶۵ سال با سابقه پاپ‌اسمیرهای منفی و منظم دیگر نیازی به پاپ‌اسمیر نیست؛ اما ماموگرافی (تا ۷۴ سال)، BMD (≥۶۵ سال)، کولونوسکوپی (تا ۷۵ سال)، واکسن پنوموکوک (≥۶۵ سال) و چربی خون توصیه می‌شوند." },
+      { id: "2-42", chapter: 2, num: 42, topic: "سوالات ترکیبی غربالگری", source: "پره‌تست بکمن ۲۰۲۴", q: "یک خانم ۳۷ ساله با سابقه پیوند کلیه که تحت درمان با داروهای ایمنوساپرسیو جهت جلوگیری از رد پیوند است برای معاینه سالانه مراجعه کرده است. پاپ‌اسمیر و تست HPV او یک سال پیش منفی بوده است. فشارخون 116/72 و تغییرات فیبروکیستیک پستان دارد. بیمار چه زمانی باید تست بعدی سرویکس خود را انجام دهد؟", options: ["همین امروز", "یک سال بعد", "۲ سال بعد", "۳ سال بعد"], answer: 0, lessonId: "L2_4", explanation: "طبق توصیه ACOG بیماران تحت درمان با داروهای ایمنوساپرسیو باید سالانه پاپ‌اسمیر انجام دهند؛ چون آخرین تست ۱ سال پیش بوده، همین امروز باید انجام شود." },
+
+      // ==================== CHAPTER 3 (31 Questions) ====================
+      { id: "3-1", chapter: 3, num: 1, topic: "اخلاق بر پایه اصول", source: "ارتقاء زنان شهید بهشتی - تیر ۹۳", q: "چهار مبنای کلیدی اخلاقی یعنی خودمختاری، منفعت‌رسانی، عدم زیان و عدالت که بیشترین کاربرد را در اخلاق پزشکی دارد برگرفته از کدام نظریه اخلاق پزشکی می‌باشد؟", options: ["مبتنی بر اصول", "مبتنی بر فضیلت", "اصالت نتیجه", "اصالت وظیفه"], answer: 0, lessonId: "L3_1", explanation: "اخلاق بر پایه اصول (Principle-based ethics) شامل همین چهار اصل بنیادین است." },
+      { id: "3-2", chapter: 3, num: 2, topic: "اخلاق بر پایه اصول", source: "پره‌تست بکمن ۲۰۲۴", q: "یک خانم ۴۴ ساله G2P2 به علت فیبروم رحمی بزرگ خونریزی شدید قاعدگی دارد و به درمان دارویی پاسخ نداده و علاقه‌مند به هیسترکتومی است. در فرآیند اخذ رضایت خطرات، مزایا و جایگزین‌ها توضیح داده می‌شود و فرصت سوال داده می‌شود. هدف اصلی فرآیند رضایت چیست؟", options: ["افشای اطلاعات مربوط به جراحی", "ایجاد یک رابطه مؤثر بین پزشک و بیمار", "احترام به خودمختاری بیمار", "آشکار کردن تعصبات پزشکان"], answer: 2, lessonId: "L3_1", explanation: "رعایت خودمختاری (Autonomy) بیمار پایه و هدف اصلی رضایت آگاهانه است." },
+      { id: "3-3", chapter: 3, num: 3, topic: "اخلاق بر پایه اصول", source: "بورد زنان - شهریور ۹۹", q: "آگاه نمودن بیمار در مورد وضعیت خود و اقدامات درمانی در دسترس قبل از گرفتن رضایت آگاهانه از کدام مورد زیر ناشی می‌گردد؟", options: ["خودمختاری", "منفعت‌رسانی", "ضرر نرساندن", "تضاد منافع"], answer: 0, lessonId: "L3_1", explanation: "ارائه اطلاعات کافی برای تصمیم‌گیری آزادانه بیمار از اصل خودمختاری (Autonomy) نشأت می‌گیرد." },
+      { id: "3-4", chapter: 3, num: 4, topic: "اخلاق بر پایه اصول", source: "ارتقاء زنان تبریز - تیر ۹۶", q: "در مورد اصول مراقبت از بیمار گزینه صحیح را انتخاب کنید:", options: ["بیمار می‌تواند در صورت مغایرت درمان با ارزش‌های خود درمان پیشنهادی را رد کند", "پزشک مجبور است درمان پیشنهادی بیمار را قبول کند", "در روند Autonomy خواسته‌های بیمار به قضاوت طبی ارجح است", "اخذ رضایت آگاهانه از مفهوم Justice منتج می‌شود"], answer: 0, lessonId: "L3_1", explanation: "بر اساس اصل خودمختاری، بیمار حق دارد درمان پیشنهادی را در صورت مغایرت با ارزش‌های شخصی خود رد کند." },
+      { id: "3-5", chapter: 3, num: 5, topic: "اخلاق بر پایه اصول", source: "ارتقاء زنان - تیر ۱۴۰۰", q: "الزام برای ارتقاء رفاه و سلامت دیگران و عمل کردن بر اساس بهترین نتیجه ممکن برای بیمار با برآورده ساختن یک هدف طبی از طریق مراقبت‌های ارائه‌شده به کدامیک از اصول و مفاهیم زیر اطلاق می‌شود؟", options: ["Autonomy", "Beneficence", "Confidentiality", "Covenant"], answer: 1, lessonId: "L3_1", explanation: "منفعت‌رسانی (Beneficence) به معنای تلاش برای بهترین نتیجه و ارتقاء سلامت و رفاه بیمار است." },
+      { id: "3-6", chapter: 3, num: 6, topic: "اخلاق بر پایه اصول", source: "امتحان پایان ترم زنان دانشگاه ایران", q: "پیچیده‌ترین اصل اخلاقی کدام است؟", options: ["اتونومی", "سودرسانی", "عدالت", "ضرر نرساندن"], answer: 2, lessonId: "L3_1", explanation: "عدالت (Justice) در تخصیص منابع محدود پزشکی یکی از پیچیده‌ترین اصول اخلاقی است." },
+      { id: "3-7", chapter: 3, num: 7, topic: "اخلاق بر پایه اصول", source: "ارتقاء زنان شیراز - تیر ۹۸", q: "در امر مراقبت از بیمار در صورتی که تنها افراد نیازمند به درمان از درمان لازم برخوردار شوند و افراد با بیماری شدیدتر سود خاصی دریافت نمایند نشانگر کدام اصل زیر است؟", options: ["عدالت", "مدیریت بحران", "ارتباط حرفه‌ای", "منفعت‌رسانی"], answer: 0, lessonId: "L3_1", explanation: "تخصیص امکانات محدود بر اساس شواهد علمی و شدت نیاز بیمار مصداق اصل عدالت (Justice) است." },
+      { id: "3-8", chapter: 3, num: 8, topic: "حمایت‌گری (Advocacy)", source: "پره‌تست زنان و مامایی", q: "کدامیک از گزینه‌های زیر به درستی تعریف حمایت‌گری (Advocacy) در نظام سلامت را بیان می‌کند؟", options: ["فرآیندی برای افزایش درآمد مراکز درمانی از طریق تبلیغات", "اقدامی برای سخن گفتن به نمایندگی از بیماران و تبدیل شدن به صدای بیماران", "مجموعه‌ای از فعالیت‌های پژوهشی برای بررسی اثربخشی درمان‌ها", "روشی برای ارزیابی عملکرد پزشکان در مواجهه با بیماران"], answer: 1, lessonId: "L3_2", explanation: "حمایت‌گری به معنای سخن گفتن به نمایندگی از بیماران و تبدیل شدن به صدای آن‌ها است." },
+      { id: "3-9", chapter: 3, num: 9, topic: "حمایت‌گری (Advocacy)", source: "پره‌تست زنان و مامایی", q: "هدف اصلی حمایت‌گری (Advocacy) در نظام سلامت چیست؟", options: ["افزایش درآمد مراکز درمانی", "ارتقاء عدالت سلامت", "تمرکز بر درمان‌های جایگزین", "ایجاد رقابت بین پزشکان برای بهبود کیفیت خدمات"], answer: 1, lessonId: "L3_2", explanation: "هدف اصلی Advocacy، ارتقاء عدالت در سلامت (Health equity) برای همه افراد جامعه است." },
+      { id: "3-10", chapter: 3, num: 10, topic: "شناسایی شخص تصمیم‌گیرنده", source: "ارتقاء زنان مشهد - تیر ۹۶", q: "خانم ۵۰ ساله به دلیل AUB تحت کورتاژ قرار گرفته است. جواب پاتولوژی مطرح‌کننده کانسر اندومتر می‌باشد. ترجیحاً گزارش پاتولوژی به چه کسی اطلاع داده می‌شود؟", options: ["خود بیمار", "شوهرش", "فرزندانش", "پدر و مادرش"], answer: 0, lessonId: "L3_3", explanation: "شخص تصمیم‌گیرنده اصلی خود بیمار است و گزارش باید ترجیحاً به خود بیمار اطلاع داده شود." },
+      { id: "3-11", chapter: 3, num: 11, topic: "شناسایی شخص تصمیم‌گیرنده", source: "پره‌تست بکمن ۲۰۲۴", q: "خانم ۲۹ ساله‌ای در هفته ۲۴ بارداری، ۱۲ روز پس از پارگی زودرس کیسه آب زایمان کرده و وزن تخمینی جنین ۴۰۰ گرم است. پس از مشاوره کامل با تیم زنان و نوزادان، بیمار و همسرش درخواست کرده بودند هیچ تلاشی برای احیاء انجام نشود. هنگام تولد نوزاد تنفس Gasping دارد و متخصص اطفال اصرار به اینتوباسیون دارد. چه کسی مسئولیت اصلی تصمیم‌گیری برای اینتوباسیون را بر عهده دارد؟", options: ["کمیته اخلاق", "مادر", "متخصص زنان و زایمان", "متخصص اطفال"], answer: 1, lessonId: "L3_3", explanation: "مادر کودک مسئولیت اصلی تصمیم‌گیری در مورد مراقبت‌ها در اتاق زایمان و وضعیت جنین خود را بر عهده دارد." },
+      { id: "3-12", chapter: 3, num: 12, topic: "شناسایی شخص تصمیم‌گیرنده", source: "ارتقاء زنان شیراز - تیر ۹۶", q: "خانمی ۵۰ ساله مبتلا به آلزایمر و کاهش هوشیاری دچار خونریزی شده و باید تحت کورتاژ تشخیصی قرار گیرد. با توجه به شرایط عقلی قادر به تصمیم‌گیری نیست. اولین فرد جانشین بیمار جهت تصمیم‌گیری چه کسی است؟", options: ["با توجه به ضرورت عمل بدون رضایت می‌توان عمل را انجام داد", "با نظرخواهی و نظر مثبت سه متخصص زنان دیگر می‌توان این کار را انجام داد", "با رضایت یکی از اعضای فامیل یا فرزندان می‌توان عمل را انجام داد", "با رضایت وکیل تسخیری می‌توان این کار را انجام داد"], answer: 3, lessonId: "L3_3", explanation: "اولین فردی که بجز خود بیمار و در مرحله دوم قادر به تصمیم‌گیری برای بیمار فاقد ظرفیت است، وکیل او می‌باشد (در نبود وکیل، یکی از اعضای خانواده)." },
+      { id: "3-13", chapter: 3, num: 13, topic: "رضایت آگاهانه", source: "ارتقاء زنان تیر ۹۵ - مشترک تمام قطب‌ها", q: "فرآیندی که شامل تبادل اطلاعات بین پزشک و بیمار جهت رسیدن به درک متقابل و تصمیم‌گیری صحیح می‌باشد مفهوم کدامیک از موارد زیر است؟", options: ["رضایت آگاهانه", "رازداری", "استقلال", "عدالت"], answer: 0, lessonId: "L3_3", explanation: "تبادل اطلاعات و بحث فعال برای رسیدن به درک متقابل و تصمیم صحیح، مفهوم رضایت آگاهانه است." },
+      { id: "3-14", chapter: 3, num: 14, topic: "رضایت آگاهانه", source: "ارتقاء زنان همدان و کرمانشاه - تیر ۹۳", q: "روندی که طی آن بحث فعال بین پزشک و بیمار انجام شده و بیمار اطلاعات بیشتری از شرایط طبی و گزینه‌های دیگر درمانی خود پیدا می‌کند کدام اصل بین بیمار و پزشک را مطرح می‌کند؟", options: ["رضایت آگاهانه", "خودمختاری", "منفعت‌رسانی", "نرساندن ضرر"], answer: 0, lessonId: "L3_3", explanation: "بحث فعال جهت آگاه کردن بیمار از وضعیت طبی و جایگزین‌ها، روش اصلی اخذ رضایت آگاهانه است." },
+      { id: "3-15", chapter: 3, num: 15, topic: "تصمیم‌گیری مشترک", source: "پره‌تست زنان و مامایی", q: "کدام گزینه بهترین تعریف از تصمیم‌گیری مشترک (Shared Decision-Making) است؟", options: ["فرآیندی که در آن پزشک بدون نظر بیمار بر اساس شواهد علمی تصمیم می‌گیرد", "فرآیندی که در آن بیمار به تنهایی بر اساس ترجیحات خود تصمیم می‌گیرد", "فرآیندی که در آن پزشک و بیمار با مشارکت یکدیگر و با توجه به ارزش‌ها و ترجیحات بیمار تصمیم می‌گیرند", "تصمیم‌گیری فوری پزشک در شرایط اورژانسی"], answer: 2, lessonId: "L3_3", explanation: "در SDM پزشک و بیمار با هم و با توجه به شواهد علمی و ارزش‌ها و ترجیحات بیمار تصمیم می‌گیرند." },
+      { id: "3-16", chapter: 3, num: 16, topic: "تصمیم‌گیری مشترک", source: "پره‌تست زنان و مامایی", q: "در کدام مرحله از رویکرد SHARE ارزش‌ها و ترجیحات بیمار بررسی می‌شود؟", options: ["S", "H", "A", "R"], answer: 2, lessonId: "L3_3", explanation: "در مرحله سوم (A: Assess) ارزش‌ها، خواسته‌ها و ترجیحات بیمار ارزیابی می‌شود." },
+      { id: "3-17", chapter: 3, num: 17, topic: "تصمیم‌گیری مشترک", source: "پره‌تست بکمن ۲۰۲۴", q: "یک خانم ۲۶ ساله G0 مبتلا به اختلال تکاملی توسط برادر بزرگترش برای بستن لوله‌های رحمی دوطرفه آورده می‌شود. بیمار می‌گوید فعلاً نمی‌خواهد بچه داشته باشد و مایل به امضای رضایت است، اما به طور مکرر می‌پرسد چه زمانی می‌تواند لوله‌هایش را باز کند. مناسب‌ترین گام بعدی چیست؟", options: ["به برادر توصیه کنید قیمومیت قانونی بگیرد تا فرم رضایت را امضا کند", "اطلاعات روش را فاش کنید و به بیمار اجازه امضا بدهید", "گزینه‌های پیشگیری از بارداری برگشت‌پذیر را با بیمار بررسی کنید", "گزارشی به سازمان حمایت از کودکان ارائه دهید"], answer: 2, lessonId: "L3_3", explanation: "بیمار به وضوح ماهیت دائمی بستن لوله‌ها را درک نکرده است؛ لذا ضمن ارزیابی ظرفیت، باید روش‌های پیشگیری برگشت‌پذیر با او بررسی شوند." },
+      { id: "3-18", chapter: 3, num: 18, topic: "امتناع وجدانی", source: "پره‌تست زنان و مامایی", q: "کدام گزینه تعریف صحیح امتناع وجدانی (Conscientious Refusal) را بیان می‌کند؟", options: ["امتناع پزشک از ارائه مراقبت‌های غیرقانونی به بیمار", "امتناع پزشک از انجام درمانی که از نظر وجدانی یا اخلاقی با باورهای او در تضاد است", "امتناع بیمار از پذیرش درمان به دلیل باورهای مذهبی", "خودداری پزشک از درمان در شرایط نبود امکانات کافی"], answer: 1, lessonId: "L3_4", explanation: "امتناع وجدانی یعنی خودداری پزشک از انجام اقدام پزشکی مشخص به دلیل تعارض با باورهای اخلاقی یا وجدانی." },
+      { id: "3-19", chapter: 3, num: 19, topic: "امتناع وجدانی", source: "پره‌تست زنان و مامایی", q: "کدامیک از موارد زیر از وظایف پزشک در هنگام امتناع وجدانی است؟", options: ["قطع کامل ارتباط با بیمار", "متقاعد کردن بیمار برای تغییر نظر خود", "خودداری از ذکر دلیل امتناع برای بیمار", "ارائه اطلاعات دقیق و بی‌طرفانه درباره گزینه‌های درمانی و ارجاع بیمار به پزشک دیگر"], answer: 3, lessonId: "L3_4", explanation: "پزشک موظف است بیمار را محترمانه و بی‌طرفانه راهنمایی کرده، به پزشک دیگری ارجاع دهد و مانع دسترسی او به مراقبت قانونی نشود." },
+      { id: "3-20", chapter: 3, num: 20, topic: "امتناع وجدانی", source: "پره‌تست بکمن ۲۰۲۴", q: "یک خانم ۳۲ ساله G0 و همسرش (مبتلا به هانتینگتون) برای مشاوره ژنتیک پیش از بارداری مراجعه کرده‌اند و علاقه‌مند به درک خطر بیماری، کمک‌باروری، تشخیص سه‌ماهه اول و ختم بارداری هستند. مشاور در مورد ختم بارداری دچار تعارض وجدان است. تعهد مشاور چیست؟", options: ["ارائه اطلاعات در مورد وقوع بیماری، کمک‌باروری و تشخیص ژنتیکی", "ارائه تمام اطلاعات درخواست‌شده به روشی غیرمستقیم که به زوج اجازه می‌دهد تصمیمات آگاهانه بگیرد و مطابق آن عمل کنند", "ارائه اطلاعات محدود سازگار با اخلاق شخصی مشاور", "حمایت از موضع اخلاقی شخصی خود"], answer: 1, lessonId: "L3_4", explanation: "علی‌رغم تعارض وجدانی، مشاور موظف به ارائه کامل و بی‌طرفانه (غیرمستقیم) تمامی اطلاعات درخواست‌شده برای تصمیم‌گیری آگاهانه زوج است." },
+      { id: "3-21", chapter: 3, num: 21, topic: "شرایط خاص در زنان و زایمان", source: "پره‌تست بکمن ۲۰۲۴", q: "خانم ۲۹ ساله G1P0 هفته ۳۸ با پارگی کیسه آب >۲۴ ساعت، تب ۳۸/۲، تاکی‌کاردی مادری و جنینی (۱۶۵) با Minimal variability و افت‌های دیررس مکرر مراجعه کرده است. آنتی‌بیوتیک و اکسی‌توسین را می‌پذیرد اما تحت هیچ شرایطی موافق سزارین نیست. مناسب‌ترین اقدام پزشک چیست؟", options: ["تماس با بخش حقوقی برای گرفتن دستور دادگاه جهت سزارین", "انتقال مراقبت به پزشک دیگر برای جلب رضایت", "به صورت واضح دلایل و توصیه‌ها را بیان کند و انگیزه‌های بیمار برای رد درمان توصیه‌شده را بررسی کند", "درخواست ارزیابی روانپزشکی برای عدم صلاحیت"], answer: 2, lessonId: "L3_4", explanation: "تا زمانی که مادر باردار ظرفیت تصمیم‌گیری دارد، باید به اتونومی او احترام گذاشت، دلایل توصیه را شفاف گفت، انگیزه‌های رد درمان را بررسی کرد و برخلاف خواست او مداخله نکرد." },
+      { id: "3-22", chapter: 3, num: 22, topic: "شرایط خاص در زنان و زایمان", source: "پره‌تست بکمن ۲۰۲۴", q: "یک خانم ۲۱ ساله G3P2 در هفته ۲۷ بارداری (و همچنین هفته ۱۶) تست سم‌شناسی ادرار مثبت برای کوکائین دارد؛ قبلاً هم مشاوره و ارجاع شده بود. مناسب‌ترین گام بعدی چیست؟", options: ["اطلاع به پلیس و بستری اجباری در برنامه درمانی", "ارائه اطلاعات دقیق و واضح در مورد پیامدهای مصرف مواد مخدر و ارجاع به مراکز درمانی را ادامه دهید", "اطلاع به مرکز حمایت از کودکان برای گرفتن نوزاد پس از زایمان", "بستری اجباری در بخش روانپزشکی"], answer: 1, lessonId: "L3_4", explanation: "حقوق و اتونومی مادر بر جنین ارجحیت دارد؛ اقدامات تنبیهی/اجباری ممنوع بوده و باید ارائه اطلاعات دقیق و ارجاع به مراکز درمانی را ادامه داد." },
+      { id: "3-23", chapter: 3, num: 23, topic: "رازداری", source: "ارتقاء زنان گیلان و مازندران - تیر ۹۴", q: "دختر ۲۲ ساله با تب و درد هیپوگاستر و تشخیص PID حاد، رابطه جنسی خارج چارچوب خانواده را در ۲ هفته قبل ذکر می‌کند و از پزشک می‌خواهد با خانواده او صحبت نشود. وظیفه اخلاق پزشکی چیست؟", options: ["بر اساس اصل رازداری پزشک وظیفه دارد راز بیمار را حفظ نماید و به پدر چیزی نگوید", "در ظاهر چیزی نگوید ولی مخفیانه به پدر اطلاع دهد", "حقیقت را به پدر بگوید و به دختر هم اعلام کند", "علاوه بر پدر، مقامات قضایی را مطلع کند"], answer: 0, lessonId: "L3_5", explanation: "حفظ رازداری جزئی از احترام به خودمختاری بیمار است و پزشک حق فاش کردن اطلاعات برای خانواده را ندارد." },
+      { id: "3-24", chapter: 3, num: 24, topic: "رازداری", source: "ارتقاء زنان کاشان - تیر ۹۳", q: "خانم ۳۵ ساله مبتلا به کانسر سرویکس و از نظر عقلی سالم، تمایل دارد کسی از بیماری وی مطلع نشود. خانواده نگران هستند و سوال می‌کنند. به کدام گروه اطلاع می‌دهیم؟", options: ["والدین", "همسر", "هیچ‌کس", "مرکز بهداشت"], answer: 2, lessonId: "L3_5", explanation: "بدون رضایت بیمار عاقل و بالغ، اطلاعات پزشکی نباید به هیچ‌کس از اعضای خانواده فاش شود." },
+      { id: "3-25", chapter: 3, num: 25, topic: "رازداری", source: "بورد زنان - شهریور ۹۸", q: "دختر خانم ۲۲ ساله‌ای پس از بستری به علت عفونت لگنی ترخیص شده و در آزمایش بعدی مشخص شده مبتلا به ایدز است. پدر بیمار تماس گرفته و خواستار آگاهی از وضعیت دخترش است. چه اقدامی مناسب است؟", options: ["در هیچ شرایطی نباید اطلاعاتی داده شود", "به عنوان ولی دختر موظف به اطلاع‌رسانی هستید", "خواستار مراجعه حضوری وی شوید", "در صورت اجازه شخص دختر به پدر اطلاعات بدهید"], answer: 3, lessonId: "L3_5", explanation: "بیمار حق دارد تصمیم بگیرد اطلاعات پرونده با چه کسی در میان گذاشته شود؛ تنها با اجازه خود او می‌توان به پدر اطلاع داد." },
+      { id: "3-26", chapter: 3, num: 26, topic: "رازداری", source: "بورد زنان - شهریور ۱۴۰۰", q: "خانم ۳۲ ساله به دلیل توده تخمدانی لاپاروتومی شده و همکار بیمار از طرف خانواده پیگیر نیاز به شیمی‌درمانی و بارداری آینده اوست. کدام گزینه صحیح است؟", options: ["دادن اطلاعات به همکار و خانواده منعی ندارد", "اجازه بیمار برای دادن اطلاعات قبل از بحث در مورد وضعیت وی لازم است", "پزشک می‌تواند از محرمانگی چشم‌پوشی کند", "در صورت تماس مکرر و نگرانی دادن اطلاعات بلامانع است"], answer: 1, lessonId: "L3_5", explanation: "پیش از ارائه هرگونه اطلاعات پزشکی به همکار یا خانواده، کسب اجازه از خود بیمار الزامی است." },
+      { id: "3-27", chapter: 3, num: 27, topic: "ایمنی بیمار", source: "ارتقاء زنان همدان و کرمانشاه - تیر ۹۴", q: "در بین اهداف شش‌گانه افزایش کیفیت مراقبت‌های بهداشتی کدام مورد در شرایط یکسان در رده‌بندی مسئولیت پزشکان در اولویت است؟", options: ["ایمن بودن (Safe)", "مؤثر بودن (Effective)", "به موقع بودن (Timely)", "بیمارمداری (Patient-centered)"], answer: 0, lessonId: "L3_6", explanation: "مهم‌ترین و اولویت اول مسئولیت پزشک در ارائه مراقبت‌ها، ایمنی بیمار (Safe) است." },
+      { id: "3-28", chapter: 3, num: 28, topic: "ایمنی بیمار", source: "ارتقاء زنان کرمان - تیر ۹۴", q: "شایع‌ترین علت عارضه جدی برای بیماران در جریان مراقبت‌های بهداشتی در بیمارستان‌ها چیست؟", options: ["استفاده از علائم اختصاری در تجویز دارو", "رفتار مخرب افراد ارائه‌کننده خدمات درمانی", "دخالت بیمار و خانواده در روند درمان", "مشکلات ارتباطی بین ارائه‌دهندگان خدمت"], answer: 3, lessonId: "L3_6", explanation: "شایع‌ترین علت عوارض قابل پیشگیری در درمان، عدم ارتباط مناسب بین عوامل درمانی است." },
+      { id: "3-29", chapter: 3, num: 29, topic: "ایمنی بیمار", source: "بورد زنان - شهریور ۹۵", q: "خانم ۲۸ ساله با ۲ فرزند به علت هیپرمنوره تحت میومکتومی برای میوم ۱۵ سانتی قرار گرفته که منجر به هیسترکتومی شده است. بیمار شاکی است که قبل عمل اطلاعاتی از کادر درمانی و اداری نگرفته و جراح تندخو بوده و از اختصارات استفاده می‌کرده است. کدام اقدام می‌توانست مانع شکایت بیمار شود؟", options: ["ممنوع کردن استفاده از کلمات اختصاری", "ایجاد ارتباط قوی بین پرسنل اداری و درمانی", "اصلاح رفتارهای نامناسب کادر اداری و درمانی", "مشخص نمودن و علامت‌گذاری محل انسزیون"], answer: 1, lessonId: "L3_6", explanation: "طبق کلید بورد زنان و تاکید کتاب در سوال ۲۷، برقراری ارتباط مناسب و قوی بین عوامل تیم درمانی/اداری مهم‌ترین عامل پیشگیری از عوارض و شکایات است." },
+      { id: "3-30", chapter: 3, num: 30, topic: "ایمنی بیمار", source: "ارتقاء زنان اصفهان - تیر ۹۳", q: "کدام فاکتور زیر شایع‌ترین علت حوادث جانبی در بیمارستان است؟", options: ["مشکل ارتباطی بین تیم درمانی و بیمار و خانواده‌اش", "نحوه شستن دست‌ها در اتاق عمل", "مشخص کردن محل عمل در حین هوشیاری", "خلاصه‌نویسی که منجر به اشتباه در خواندن دارو می‌شود"], answer: 0, lessonId: "L3_6", explanation: "نقص در ارتباطات (بین اعضای تیم درمانی و با بیمار) شایع‌ترین علت حوادث جانبی بیمارستانی است." },
+      { id: "3-31", chapter: 3, num: 31, topic: "ایمنی بیمار", source: "ارتقاء زنان زاهدان - تیر ۹۳", q: "مهم‌ترین روش پیشگیری از گسترش عفونت در بیمارستان‌ها کدام است؟", options: ["شستن دست‌ها", "آنتی‌بیوتیک پروفیلاکسی", "ایزوله کردن بیماران عفونی مسری", "درمان به موقع بیماران عفونی"], answer: 0, lessonId: "L3_6", explanation: "شستشوی صحیح دست‌ها مهم‌ترین روش کاهش عفونت‌ها و مرگ‌ومیر ناشی از عفونت بیمارستانی است." },
+
+      // ==================== CHAPTER 4 (32 Questions) ====================
+      { id: "4-1", chapter: 4, num: 1, topic: "جنین‌شناسی", source: "ارتقاء زنان اصفهان - تیر ۹۳", q: "در جنین‌شناسی گناد کدام صحیح است؟", options: ["اگر ژن SRY وجود داشته باشد، جنین پسر می‌شود", "اگر ژن WNT4 وجود داشته باشد، جنین پسر می‌گردد", "هیپرپلازی مادرزادی آدرنال با افزایش تولید کورتیزول موجب افزایش آندروژن می‌گردد", "گنادها در هفته ۱۲ جنینی ایجاد می‌گردند"], answer: 0, lessonId: "L4_1", explanation: "ژن SRY با کد کردن TDF باعث پسر شدن می‌شود. WNT4 مربوط به تخمدان است، CAH با کاهش کورتیزول آندروژن را بالا می‌برد و گنادها هفته ۷ (ژنیتالیای خارجی هفته ۱۲) مشخص می‌شوند." },
+      { id: "4-2", chapter: 4, num: 2, topic: "جنین‌شناسی", source: "ارتقاء زنان ارومیه - تیر ۹۴", q: "ژنیتالیای خارجی در کدام هفته رویانی آشکار می‌شود؟", options: ["هفته ۱۰", "هفته ۱۲", "هفته ۸", "هفته ۶"], answer: 1, lessonId: "L4_1", explanation: "گنادها در هفته ۷ و ژنیتالیای خارجی در هفته ۱۲ جنینی آشکار می‌شوند." },
+      { id: "4-3", chapter: 4, num: 3, topic: "جنین‌شناسی", source: "ارتقاء زنان تهران - تیر ۹۴", q: "لیگامان گرد از نظر جنین‌شناسی همتای کدام قسمت زیر در مردان است؟", options: ["گوبرناکولوم", "جسم اسفنجی", "اسکروتوم", "بخش لترال تنه پنیس"], answer: 0, lessonId: "L4_1", explanation: "گوبرناکولوم در جنین مؤنث لیگامان‌های گرد (Round) و تخمدانی (Ovarian) را می‌سازد." },
+      { id: "4-4", chapter: 4, num: 4, topic: "جنین‌شناسی", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "کدامیک از ارگان‌های زیر از مجرای پارامزونفریک (مولرین) منشأ می‌گیرد؟", options: ["تخمدان‌های دو طرف", "تمامی طول واژن", "رحم", "انتهای واژن به همراه وستیبول"], answer: 2, lessonId: "L4_1", explanation: "مجرای پارامزونفریک (مولرین) سازنده لوله‌های فالوپ، رحم و قسمت فوقانی واژن است." },
+      { id: "4-5", chapter: 4, num: 5, topic: "تکامل ژنیتالیای خارجی", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "منشأ جنینی کدام ساختار آناتومیکی زیر از Genital tubercle است؟", options: ["Fallopian tubes", "Ovaries", "Upper Portion of the Vagina", "External genitalia"], answer: 3, lessonId: "L4_1", explanation: "توبرکل ژنیتال در جنس مؤنث دستگاه ژنیتالیای خارجی (به‌ویژه کلیتوریس) را می‌سازد." },
+      { id: "4-6", chapter: 4, num: 6, topic: "تکامل ژنیتالیای خارجی", source: "ارتقاء زنان تهران - مرداد ۱۴۰۳", q: "منشأ جنین‌شناسی لابیاهای ماژور از کدام ساختار می‌باشد؟", options: ["چین‌های لابیواسکروتال", "توبرکل ژنیتال", "چین‌های یوروژنیتال", "غشاء یوروژنیتال"], answer: 0, lessonId: "L4_1", explanation: "برجستگی/چین‌های لابیواسکروتال ← لابیا ماژور؛ چین‌های یوروژنیتال ← لابیا مینور؛ توبرکل ژنیتال ← کلیتوریس." },
+      { id: "4-7", chapter: 4, num: 7, topic: "تکامل ژنیتالیای خارجی", source: "پره‌تست زنان و مامایی", q: "در کدام هفته از حاملگی می‌توان با سونوگرافی ترانس‌ابدومینال جنسیت جنین را تشخیص داد؟", options: ["هفته ۸", "هفته ۱۵", "هفته ۱۲", "هفته ۲۰"], answer: 1, lessonId: "L4_1", explanation: "حدود هفته ۱۵ بارداری با سونوگرافی شکمی می‌توان جنسیت جنین را تشخیص داد." },
+      { id: "4-8", chapter: 4, num: 8, topic: "لگن واقعی و کاذب", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "کدام ساختار آناتومیک، لگن کاذب را از لگن حقیقی جدا می‌کند؟", options: ["خار ایسکیال", "توبروزیته ایسکیال", "لینه‌آ ترمینالیس", "حفره ابتوراتور"], answer: 2, lessonId: "L4_2", explanation: "خط لینه‌آ ترمینالیس لگن را به لگن بزرگتر (کاذب در بالا) و لگن کوچکتر (حقیقی در پایین) تقسیم می‌کند." },
+      { id: "4-9", chapter: 4, num: 9, topic: "اقطار کنژوگه", source: "ارتقاء زنان تهران - تیر ۹۲", q: "کدامیک از اقطار لگن توسط معاینه قابل اندازه‌گیری هستند؟", options: ["کنژوگه حقیقی", "کنژوگه مامایی", "قطر عرضی لگن", "کنژوگه دیاگونال"], answer: 3, lessonId: "L4_2", explanation: "تنها قطر کنژوگه دیاگونال با معاینه بالینی قابل اندازه‌گیری است و کنژوگه مامایی غیرمستقیم از آن محاسبه می‌شود." },
+      { id: "4-10", chapter: 4, num: 10, topic: "اقطار کنژوگه", source: "ارتقاء زنان اصفهان - تیر ۹۱", q: "حداقل قطر مناسب کنژوگه دیاگونال برای آنگاژمان سر جنین کدام است؟", options: ["۹-۹/۵ سانتی‌متر", "۱۰-۱۱ سانتی‌متر", "۱۱/۵-۱۲ سانتی‌متر", "۱۲/۵-۱۳ سانتی‌متر"], answer: 3, lessonId: "L4_2", explanation: "کنژوگه مامایی مطلوب ≥۱۱ سانتی‌متر و کنژوگه دیاگونال ۱/۵ تا ۲ سانتی‌متر بزرگ‌تر از آن است ← ۱۲/۵ تا ۱۳ سانتی‌متر." },
+      { id: "4-11", chapter: 4, num: 11, topic: "اقطار کنژوگه", source: "ارتقاء زنان اهواز - تیر ۹۷", q: "خانمی ۲۰ ساله G1P0 جهت زایمان بستری شده است. در معاینه لگن فاصله حاشیه تحتانی سمفیز پوبیس تا پرومونتوار ساکروم ۱۲ سانتی‌متر می‌باشد. کنژوگه مامایی به صورت تقریبی چند سانتی‌متر است؟", options: ["۱۰/۵", "۱۱", "۱۲", "۱۳/۵"], answer: 0, lessonId: "L4_2", explanation: "کنژوگه مامایی = کنژوگه دیاگونال (۱۲) منهای ۱/۵ تا ۲ = ۱۰ تا ۱۰/۵ سانتی‌متر." },
+      { id: "4-12", chapter: 4, num: 12, topic: "اقطار کنژوگه", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "در اندازه‌گیری اقطار لگنی و پلویمتری کدام پارامتر نشان‌دهنده کفایت لگن جهت زایمان واژینال است؟", options: ["کنژوگه مامایی", "کنژوگه حقیقی", "کنژوگه دیاگونال", "کنژوگه آناتومیکال"], answer: 0, lessonId: "L4_2", explanation: "کنژوگه مامایی کمترین قطری در لگن است که سر جنین باید حین زایمان واژینال از آن عبور کند." },
+      { id: "4-13", chapter: 4, num: 13, topic: "انواع لگن در زنان", source: "کارشناسی ارشد مامایی ۹۸", q: "شایع‌ترین نوع لگن در زنان کدام است؟", options: ["لگن ژنیکوئید", "لگن آنتروپوئید", "لگن آندروئید", "لگن پلاتی‌پلوئید"], answer: 0, lessonId: "L4_2", explanation: "لگن ژنیکوئید در ۴۰ تا ۵۰ درصد زنان دیده می‌شود و شایع‌ترین نوع است." },
+      { id: "4-14", chapter: 4, num: 14, topic: "انواع لگن در زنان", source: "پره‌تست بکمن ۲۰۲۴", q: "یک خانم ۲۶ ساله G2P1001 برای ویزیت روتین پره‌ناتال مراجعه کرده است. او سابقه سزارین قبلی برای نوزاد ترم داشته و به یاد می‌آورد پزشک گفته بود نوزاد بعد از چند ساعت درد زایمانی جا نمی‌گیرد (CPD). به احتمال زیاد او چه لگنی دارد؟", options: ["لگن ژنیکوئید", "لگن آنتروپوئید", "لگن آندروئید", "لگن پلاتی‌پلوئید"], answer: 2, lessonId: "L4_2", explanation: "لگن آندروئید (الگوی مردانه و گوهی) ریسک ناهماهنگی سفالوپلویک (CPD) را افزایش می‌دهد." },
+      { id: "4-15", chapter: 4, num: 15, topic: "انواع لگن در زنان", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "خانمی که قطر عرضی لگن به طور واضح و بیشتر از قابل انتظار بزرگتر از قطر قدامی-خلفی است چه لگنی دارد؟", options: ["آندروئید", "ژنیکوئید", "پلاتی‌پلوئید", "آنتروپوئید"], answer: 2, lessonId: "L4_2", explanation: "لگن پلاتی‌پلوئید صاف و پهن بوده و قطر عرضی آن بسیار بیشتر از قطر قدامی-خلفی است." },
+      { id: "4-16", chapter: 4, num: 16, topic: "وولو", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "تمام موارد زیر جزء ساختار عضلانی وولو است، بجز:", options: ["عضله پرینه‌آل عرضی سطحی", "عضله بولبوکاورنوس", "عضله پوبورکتالیس", "عضله ایسکیوکاورنوس"], answer: 2, lessonId: "L4_3", explanation: "عضلات وولو شامل ۳ عضله پرینه‌آل عرضی سطحی، بولبوکاورنوس و ایسکیوکاورنوس هستند؛ پوبورکتالیس جزء عضلات کف لگن (لواتور آنی) است." },
+      { id: "4-17", chapter: 4, num: 17, topic: "وولو", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "تمام عضلات زیر بر روی فاشیای دیافراگم یوروژنیتال قرار دارند، بجز:", options: ["بولبوکاورنوس", "ایسکیوکاورنوس", "کوکسیژیوس", "عضله عرضی سطحی پرینه"], answer: 2, lessonId: "L4_3", explanation: "سه عضله وولو روی فاشیای دیافراگم یوروژنیتال قرار دارند و کوکسیژیوس جزو آن‌ها نیست." },
+      { id: "4-18", chapter: 4, num: 18, topic: "واژن", source: "دستیاری - اردیبهشت ۱۴۰۲", q: "در بیماری با خونریزی پست‌پارتوم تلاش برای کنترل خونریزی از لسراسیون عمیق واژن بی‌فایده بوده است. در مرحله بعد بستن کدام شریان باید مدنظر قرار گیرد؟", options: ["Hypogastric", "Uterine", "Ext Iliac", "Femoral"], answer: 0, lessonId: "L4_3", explanation: "خونرسانی اصلی واژن از شریان واژینال است که شاخه شریان هیپوگاستریک (ایلیاک داخلی) می‌باشد." },
+      { id: "4-19", chapter: 4, num: 19, topic: "واژن", source: "پرانترنی میان‌دوره - خرداد ۱۴۰۲", q: "شریان واژینال از شریان ........ منشأ می‌گیرد.", options: ["هیپوگاستریک", "آئورت", "تخمدانی", "ایلیاک خارجی"], answer: 0, lessonId: "L4_3", explanation: "شریان واژینال شاخه‌ای از شریان هیپوگاستریک (ایلیاک داخلی) است." },
+      { id: "4-20", chapter: 4, num: 20, topic: "بافت‌های حمایتی رحم", source: "پرانترنی - اسفند ۱۴۰۳", q: "تخمدان‌ها توسط کدام لیگامان به جدار خلفی شکم متصل می‌شوند؟", options: ["یوتروساکرال", "کاردینال", "اینفاندیبولوپلویک", "ساکرواسپینوس"], answer: 2, lessonId: "L4_3", explanation: "لیگامان اینفاندیبولوپلویک (Suspensory) تخمدان‌ها را به دیواره خلفی شکم/لگن متصل می‌کند و حاوی عروق تخمدانی است." },
+      { id: "4-21", chapter: 4, num: 21, topic: "بافت‌های حمایتی رحم", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "در زمان هیسترکتومی شکمی در صورت نیاز به اوفورکتومی قطع کدام لیگامان صورت می‌گیرد؟", options: ["راند", "کاردینال", "یوترووارین", "اینفاندیبولوپلویک"], answer: 3, lessonId: "L4_3", explanation: "برای برداشتن تخمدان (اوفورکتومی) باید لیگامان اینفاندیبولوپلویک (حاوی عروق تخمدانی) بسته و قطع شود." },
+      { id: "4-22", chapter: 4, num: 22, topic: "بافت‌های حمایتی رحم", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "عروق اصلی تخمدان در داخل کدام لیگامان قرار دارد؟", options: ["راند", "یوتروساکرال", "کاردینال", "اینفاندیبولوپلویک"], answer: 3, lessonId: "L4_3", explanation: "عروق تخمدانی درون لیگامان اینفاندیبولوپلویک قرار دارند." },
+      { id: "4-23", chapter: 4, num: 23, topic: "بافت‌های حمایتی رحم", source: "امتحان پایان ترم زنان دانشگاه تهران", q: "کدامیک از لیگامان‌ها در لگن اتصالی به رحم ندارد؟", options: ["لیگامان ساکرواسپاینوس", "لیگامان کاردینال", "لیگامان اینفاندیبولوپلویک", "لیگامان یوتروساکرال"], answer: 0, lessonId: "L4_3", explanation: "لیگامان ساکرواسپاینوس ساکروم را به خار ایسکیال/ایلیاک وصل می‌کند و به رحم متصل نمی‌شود." },
+      { id: "4-24", chapter: 4, num: 24, topic: "تخمدان و رحم", source: "ارتقاء زنان شهید بهشتی - تیر ۹۱", q: "کدامیک از شرائین زیر به طور مستقیم از آئورت منشأ می‌یابد؟", options: ["شریان رحمی", "شریان پودندال داخلی", "شریان تخمدانی", "اپی‌گاستریک تحتانی"], answer: 2, lessonId: "L4_3", explanation: "شریان‌های تخمدانی مستقیماً از آئورت شکمی جدا می‌شوند." },
+      { id: "4-25", chapter: 4, num: 25, topic: "تخمدان و رحم", source: "ارتقاء زنان گیلان و مازندران - تیر ۹۷", q: "شریان رحمی از کدامیک از عروق زیر منشأ می‌یابد؟", options: ["آئورت", "ایلیاک داخلی", "ایلیاک خارجی", "شریان کلیوی چپ"], answer: 1, lessonId: "L4_3", explanation: "شریان رحمی شاخه‌ای از شریان هیپوگاستریک (ایلیاک داخلی) است." },
+      { id: "4-26", chapter: 4, num: 26, topic: "تخمدان و رحم", source: "امتحان درون دانشگاهی", q: "کدامیک از شریان‌های زیر نزدیک به حالب می‌باشد؟", options: ["شریان تخمدانی", "شریان رحمی", "شریان هیپوگاستریک", "شریان ایلیاک داخلی"], answer: 1, lessonId: "L4_3", explanation: "شریان‌های رحمی در محل ورود به رحم (سوراخ داخلی سرویکس) مستقیماً از روی حالب عبور می‌کنند." },
+      { id: "4-27", chapter: 4, num: 27, topic: "تخمدان و رحم", source: "ارتقاء زنان اردبیل - تیر ۹۵", q: "در هنگام جراحی‌های لگن، شناسایی کدامیک از لیگامان‌های زیر جهت اجتناب از آسیب به عروق لگنی و حالب مهم است؟", options: ["لیگامان یوتروساکرال", "لیگامان پهن", "لیگامان اینفاندیبولوپلویک", "لیگامان کاردینال"], answer: 1, lessonId: "L4_3", explanation: "لیگامان پهن (Broad ligament) حاوی شریان‌ها و وریدهای رحمی و حالب است." },
+      { id: "4-28", chapter: 4, num: 28, topic: "آنومالی‌های تولیدمثلی", source: "پرانترنی میان‌دوره - خرداد ۱۴۰۳", q: "منشأ کیست گارتنر کدامیک از موارد زیر است؟", options: ["گوبرناکولوم", "طناب‌های کورتیکال", "مجرای مزونفریک", "مجرای پارامزونفریک"], answer: 2, lessonId: "L4_4", explanation: "کیست گارتنر از بقایای دژنره‌نشده مجرای مزونفریک (ولف) در دیواره واژن یا لیگامان پهن ایجاد می‌شود." },
+      { id: "4-29", chapter: 4, num: 29, topic: "آنومالی‌های تولیدمثلی", source: "دستیاری - تیر ۱۴۰۰", q: "در معاینه زن ۲۵ ساله‌ای با سابقه یک زایمان بدون مشکل، کیست کوچکی در دیواره پروگزیمال لترال راست واژن مشاهده می‌شود. این کیست می‌تواند باقی‌مانده کدام مجرا باشد؟", options: ["مزونفریک", "مولرین", "پارامزونفریک", "مزواواریوم"], answer: 0, lessonId: "L4_4", explanation: "کیست گارتنر در دیواره جانبی واژن قرار دارد و باقی‌مانده مجرای مزونفریک (ولف) است." },
+      { id: "4-30", chapter: 4, num: 30, topic: "آنومالی‌های تولیدمثلی", source: "پرانترنی - شهریور ۱۴۰۱", q: "خانم ۲۸ ساله‌ای جهت معاینه زنان مراجعه نموده است. در دیواره واژن کیستی مشاهده شده که ناشی از عدم دژنراسیون مجاری مزونفریک می‌باشد. تشخیص صحیح کیست کدام است؟", options: ["نوبوتین", "گارتنر", "پارااوارین", "بارتولن"], answer: 1, lessonId: "L4_4", explanation: "کیست ناشی از بقایای مجرای مزونفریک در دیواره واژن، کیست گارتنر است." },
+      { id: "4-31", chapter: 4, num: 31, topic: "آنومالی‌های تولیدمثلی", source: "پره‌تست بکمن ۲۰۲۴", q: "یک دختر ۱۶ ساله به دلیل عدم شروع پریود و درد خفیف لگنی در چند ماه گذشته مراجعه کرده است. در معاینه با اسپکولوم یک توده برجسته تیره‌رنگ در فاصله ۵ سانتی‌متری از ورودی واژن دیده می‌شود. رینگ هایمن دیستال به توده مشاهده می‌گردد؛ محتمل‌ترین علت این وضعیت چیست؟", options: ["عدم اتصال مجرای پارامزونفریک و سینوس اوروژنیتال", "عدم اتصال مجرای مزونفریک و سینوس اوروژنیتال", "عدم اتصال مجرای پارامزونفریک و مجرای ویتلین", "عدم اتصال مجرای مزونفریک و مجرای ویتلین"], answer: 0, lessonId: "L4_4", explanation: "وجود رینگ هایمن سالم، هایمن بدون سوراخ را رد می‌کند و مطرح‌کننده سپتوم عرضی واژن (عدم اتصال قسمت بالایی واژن از مجرای پارامزونفریک به قسمت پایینی از سینوس اوروژنیتال) است." },
+      { id: "4-32", chapter: 4, num: 32, topic: "آنومالی‌های تولیدمثلی", source: "امتحان پایان ترم زنان دانشگاه ایران", q: "جهت بررسی لوله‌های رحمی خانمی با نازایی ۵ ساله هیستروسالپنگوگرافی انجام شده که نشان‌دهنده این است که بیمار ۲ دهانه رحم، ۲ رحم و لوله‌های باز دارد. در این حالت گفته می‌شود که بیمار رحم ........ دارد.", options: ["رحم دوشاخ (Bicornuate Uterus)", "رحم تک‌شاخ", "رحم دوتایی (Uterus didelphys)", "رحم سپتوم‌دار"], answer: 2, lessonId: "L4_4", explanation: "وجود ۲ رحم و ۲ دهانه رحم (عدم اتصال قسمت‌های تحتانی و فوقانی مجاری مولرین) نشانه رحم دوتایی (Uterus didelphys) است." }
+    ];
+
+    /* =========================================================================
+       5. STATE & STORAGE MANAGEMENT
+       ========================================================================= */
+    const STORAGE_KEYS = {
+      PROGRESS: 'qb_zanan1_progress_v2',
+      CUSTOM_DATA: 'qb_zanan1_custom_packs_v2',
+      THEME: 'qb_zanan1_theme_v2'
+    };
+
+    const PERSIAN_LETTERS = ['الف', 'ب', 'ج', 'د'];
+
+    const BUILT_IN_PACK_URLS = [
+      './assets/qb_zanan1_ch5_ch6.json',
+      './assets/qb_zanan1_ch7_ch8.json',
+      './assets/qb_zanan1_ch9_ch10_ch11.json',
+      './assets/qb_zanan1_ch12_ch13_ch14.json',
+      './assets/qb_zanan1_ch15_ch16_ch17.json',
+      './assets/qb_zanan1_ch18_ch19_ch20.json',
+      './assets/qb_zanan1_ch21_ch22_ch23.json',
+      './assets/qb_zanan1_ch24_ch25.json'
+    ];
+    const builtInPacks = [];
+
+    let questions = [];
+    let lessons = {};
+    let followups = {};
+
+    let state = {
+      activeTab: 'quiz',
+      quizChapter: 'all',
+      quizFilter: 'all',
+      currentIndex: 0,
+      studyChapter: 'all',
+      studySearch: '',
+      answers: {},       // { [qId]: number | 'revealed' }
+      bookmarks: {}      // { [qId]: true }
+    };
+
+    function toPersianDigits(num) {
+      return String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Wrap LTR tokens (BP like 136/84, codes like G5P0222, units like 175 mg/dL) safely
+    function formatMixedText(text) {
+      const escaped = escapeHtml(text);
+      return escaped.replace(/(\b[A-Za-z0-9]+(?:[\/\-–.:][A-Za-z0-9]+)+\b|\b\d+(?:\.\d+)?\s*(?:mg\/dL|mmHg|kg|cm|pack-year|IU)\b)/gi, '<span class="ltr-num font-semibold">$1</span>');
+    }
+
+    async function fetchChapterPack(url) {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Could not load ${url} (HTTP ${response.status})`);
+      }
+      return response.json();
+    }
+
+    function mergeChapterPack(pack) {
+      if (Array.isArray(pack.questions)) {
+        const existingIds = new Set(questions.map(q => q.id));
+        pack.questions.forEach(q => {
+          if (existingIds.has(q.id)) return;
+          questions.push(q);
+          existingIds.add(q.id);
+        });
+      }
+      if (pack.lessons && typeof pack.lessons === 'object') {
+        Object.assign(lessons, pack.lessons);
+      }
+      if (pack.followups && typeof pack.followups === 'object') {
+        Object.assign(followups, pack.followups);
+      }
+    }
+
+    function loadAllData() {
+      questions = [...BASE_QUESTIONS];
+      lessons = { ...BASE_LESSONS };
+      followups = JSON.parse(JSON.stringify(BASE_FOLLOWUPS));
+      builtInPacks.forEach(mergeChapterPack);
+
+      try {
+        const customRaw = localStorage.getItem(STORAGE_KEYS.CUSTOM_DATA);
+        if (customRaw) {
+          mergeChapterPack(JSON.parse(customRaw));
+        }
+      } catch (e) {
+        console.error('Error loading custom data:', e);
+      }
+
+      try {
+        const progRaw = localStorage.getItem(STORAGE_KEYS.PROGRESS);
+        if (progRaw) {
+          const prog = JSON.parse(progRaw);
+          state.answers = prog.answers || {};
+          state.bookmarks = prog.bookmarks || {};
+        }
+      } catch (e) {
+        console.error('Error loading progress:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify({
+          answers: state.answers,
+          bookmarks: state.bookmarks
+        }));
+      } catch (e) {
+        console.error('Error saving progress:', e);
+      }
+    }
+
+    function getActiveChapters() {
+      const set = new Set(questions.map(q => q.chapter));
+      return Array.from(set).sort((a, b) => a - b);
+    }
+
+    /* =========================================================================
+       6. TOAST & CONFIRMATION MODAL
+       ========================================================================= */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    let confirmCallback = null;
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onOk;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirm() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    /* =========================================================================
+       7. THEME & POMODORO TIMER (WEB AUDIO BEEP)
+       ========================================================================= */
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      });
+    }
+
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function playGentleBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.8);
+      } catch (e) {}
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    function initTimer() {
+      const toggleBtn = document.getElementById('timer-toggle');
+      const resetBtn = document.getElementById('timer-reset');
+      const playIcon = document.getElementById('timer-icon-play');
+      const pauseIcon = document.getElementById('timer-icon-pause');
+
+      toggleBtn.addEventListener('click', () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          playIcon.classList.remove('hidden');
+          pauseIcon.classList.add('hidden');
+        } else {
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+          timerInterval = setInterval(() => {
+            if (timerSeconds > 0) {
+              timerSeconds--;
+              updateTimerUI();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              playIcon.classList.remove('hidden');
+              pauseIcon.classList.add('hidden');
+              playGentleBeep();
+              showToast('زمان پومودورو ۲۵ دقیقه‌ای به پایان رسید! ۵ دقیقه استراحت کنید.');
+            }
+          }, 1000);
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerSeconds = 25 * 60;
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        updateTimerUI();
+      });
+    }
+
+    /* =========================================================================
+       8. HEADER STATS & NAVIGATION TABS
+       ========================================================================= */
+    function renderGlobalStats() {
+      const total = questions.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      let bookmarked = 0;
+
+      questions.forEach(q => {
+        const ans = state.answers[q.id];
+        if (typeof ans === 'number') {
+          answered++;
+          if (ans === q.answer) correct++;
+          else wrong++;
+        }
+        if (state.bookmarks[q.id]) bookmarked++;
+      });
+
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById('stat-answered').textContent = toPersianDigits(answered);
+      document.getElementById('stat-total').textContent = toPersianDigits(total);
+      document.getElementById('stat-accuracy').textContent = toPersianDigits(accuracy) + '٪';
+      document.getElementById('stat-wrong').textContent = toPersianDigits(wrong);
+      document.getElementById('stat-bookmarked').textContent = toPersianDigits(bookmarked);
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['quiz', 'study', 'roadmap'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        if (t === tabName) sec.classList.remove('hidden');
+        else sec.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.main-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        if (active) {
+          btn.className = 'main-tab flex items-center justify-center gap-1.5 py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border transition bg-brand-600 text-white border-brand-600 shadow-sm';
+        } else {
+          btn.className = 'main-tab flex items-center justify-center gap-1.5 py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border transition bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800';
+        }
+      });
+
+      if (tabName === 'study') renderStudyTab();
+      if (tabName === 'roadmap') renderRoadmapTab();
+      if (tabName === 'quiz') renderQuiz();
+    }
+
+    function populateChapterSelects() {
+      const activeChapters = getActiveChapters();
+      const quizSelect = document.getElementById('quiz-chapter-select');
+      const studySelect = document.getElementById('study-chapter-select');
+
+      const buildOptions = (includeAllLabel) => {
+        let html = `<option value="all">${includeAllLabel} (${toPersianDigits(questions.length)} تست)</option>`;
+        activeChapters.forEach(chId => {
+          const meta = CHAPTER_META.find(m => m.id === chId) || { title: `فصل ${chId}` };
+          const count = questions.filter(q => q.chapter === chId).length;
+          html += `<option value="${chId}">فصل ${toPersianDigits(chId)}: ${meta.title} (${toPersianDigits(count)} تست)</option>`;
+        });
+        return html;
+      };
+
+      quizSelect.innerHTML = buildOptions('همه فصل‌های فعال');
+      quizSelect.value = state.quizChapter;
+
+      let studyHtml = `<option value="all">همه فصل‌های فعال</option>`;
+      activeChapters.forEach(chId => {
+        const meta = CHAPTER_META.find(m => m.id === chId) || { title: `فصل ${chId}` };
+        studyHtml += `<option value="${chId}">فصل ${toPersianDigits(chId)}: ${meta.title}</option>`;
+      });
+      studySelect.innerHTML = studyHtml;
+      studySelect.value = state.studyChapter;
+    }
+
+    /* =========================================================================
+       9. TAB 1: QUIZ ENGINE
+       ========================================================================= */
+    function getChapterPool() {
+      if (state.quizChapter === 'all') return questions;
+      return questions.filter(q => String(q.chapter) === String(state.quizChapter));
+    }
+
+    function getFilteredQuestions() {
+      const pool = getChapterPool();
+      if (state.quizFilter === 'unanswered') {
+        return pool.filter(q => typeof state.answers[q.id] !== 'number');
+      }
+      if (state.quizFilter === 'wrong') {
+        return pool.filter(q => typeof state.answers[q.id] === 'number' && state.answers[q.id] !== q.answer);
+      }
+      if (state.quizFilter === 'bookmarked') {
+        return pool.filter(q => Boolean(state.bookmarks[q.id]));
+      }
+      return pool;
+    }
+
+    function renderFilterCounts() {
+      const pool = getChapterPool();
+      const unanswered = pool.filter(q => typeof state.answers[q.id] !== 'number').length;
+      const wrong = pool.filter(q => typeof state.answers[q.id] === 'number' && state.answers[q.id] !== q.answer).length;
+      const bookmarked = pool.filter(q => Boolean(state.bookmarks[q.id])).length;
+
+      document.getElementById('count-unanswered').textContent = toPersianDigits(unanswered);
+      document.getElementById('count-wrong').textContent = toPersianDigits(wrong);
+      document.getElementById('count-bookmarked').textContent = toPersianDigits(bookmarked);
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.dataset.filter === state.quizFilter;
+        if (active) {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-xl text-xs font-bold transition border bg-brand-600 text-white border-brand-600';
+        } else {
+          btn.className = 'filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition border bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700';
+        }
+      });
+    }
+
+    function renderQuiz() {
+      renderGlobalStats();
+      renderFilterCounts();
+
+      const list = getFilteredQuestions();
+      const emptyEl = document.getElementById('quiz-empty-state');
+      const cardEl = document.getElementById('quiz-card');
+
+      if (list.length === 0) {
+        emptyEl.classList.remove('hidden');
+        cardEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      cardEl.classList.remove('hidden');
+
+      if (state.currentIndex >= list.length) state.currentIndex = list.length - 1;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      const q = list[state.currentIndex];
+      const userAns = state.answers[q.id];
+      const isAnswered = userAns !== undefined;
+      const isBookmarked = Boolean(state.bookmarks[q.id]);
+
+      // Badges
+      document.getElementById('q-counter-badge').textContent = `سوال ${toPersianDigits(state.currentIndex + 1)} از ${toPersianDigits(list.length)}`;
+      document.getElementById('q-chapter-badge').textContent = `فصل ${toPersianDigits(q.chapter)} • تست ${toPersianDigits(q.num)}`;
+      document.getElementById('q-topic-badge').textContent = q.topic;
+      document.getElementById('q-source-badge').textContent = q.source;
+
+      // Bookmark button
+      const bmBtn = document.getElementById('bookmark-btn');
+      const bmIcon = document.getElementById('bookmark-icon');
+      const bmText = document.getElementById('bookmark-text');
+      if (isBookmarked) {
+        bmBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700';
+        bmIcon.setAttribute('fill', 'currentColor');
+        bmText.textContent = 'نشان‌شده';
+      } else {
+        bmBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/30';
+        bmIcon.setAttribute('fill', 'none');
+        bmText.textContent = 'نشان کردن';
+      }
+
+      // Stem
+      document.getElementById('q-stem').innerHTML = formatMixedText(q.q);
+
+      // Options
+      const optsContainer = document.getElementById('options-container');
+      optsContainer.innerHTML = '';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+
+        let styleClasses = 'w-full text-right p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 ';
+        let badgeClasses = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ';
+
+        if (!isAnswered) {
+          styleClasses += 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-brand-400 dark:hover:border-brand-500 hover:bg-brand-50/40 dark:hover:bg-brand-950/20 cursor-pointer';
+          badgeClasses += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        } else if (idx === q.answer) {
+          styleClasses += 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-950 dark:text-emerald-100';
+          badgeClasses += 'bg-emerald-600 text-white';
+        } else if (userAns === idx && idx !== q.answer) {
+          styleClasses += 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-950 dark:text-rose-100';
+          badgeClasses += 'bg-rose-600 text-white';
+        } else {
+          styleClasses += 'bg-slate-50/60 dark:bg-slate-900/50 border-slate-200/70 dark:border-slate-800 text-slate-500 dark:text-slate-400 opacity-75';
+          badgeClasses += 'bg-slate-200/70 dark:bg-slate-800 text-slate-500';
+        }
+
+        btn.className = styleClasses;
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${PERSIAN_LETTERS[idx]}</span>
+          <span class="text-sm sm:text-[15px] font-medium leading-7 flex-1">${formatMixedText(optText)}</span>
+        `;
+
+        if (!isAnswered) {
+          btn.addEventListener('click', () => selectOption(q.id, idx));
+        }
+        optsContainer.appendChild(btn);
+      });
+
+      // Secondary buttons & Explanation card
+      const revealBtn = document.getElementById('reveal-btn');
+      const resetSingleBtn = document.getElementById('reset-single-btn');
+      const expCard = document.getElementById('explanation-card');
+      const expStatus = document.getElementById('explanation-status-badge');
+
+      if (isAnswered) {
+        revealBtn.classList.add('hidden');
+        resetSingleBtn.classList.remove('hidden');
+        expCard.classList.remove('hidden');
+
+        if (userAns === 'revealed') {
+          expStatus.textContent = `پاسخ صحیح: گزینه ${PERSIAN_LETTERS[q.answer]}`;
+          expStatus.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        } else if (userAns === q.answer) {
+          expStatus.textContent = 'پاسخ شما صحیح بود';
+          expStatus.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+        } else {
+          expStatus.textContent = `پاسخ غلط • گزینه صحیح: ${PERSIAN_LETTERS[q.answer]}`;
+          expStatus.className = 'px-2.5 py-1 rounded-xl text-xs font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
+        }
+
+        document.getElementById('explanation-body').innerHTML = formatMixedText(q.explanation);
+
+        // Linked Lesson Box
+        const lessonObj = q.lessonId ? lessons[q.lessonId] : null;
+        const lessonWrapper = document.getElementById('linked-lesson-wrapper');
+        const lessonContent = document.getElementById('linked-lesson-content');
+        const lessonChevron = document.getElementById('linked-lesson-chevron');
+        if (lessonObj) {
+          lessonWrapper.classList.remove('hidden');
+          document.getElementById('linked-lesson-title').textContent = lessonObj.title;
+          lessonContent.innerHTML = lessonObj.html;
+          lessonContent.classList.add('hidden');
+          lessonChevron.classList.remove('rotate-180');
+        } else {
+          lessonWrapper.classList.add('hidden');
+        }
+      } else {
+        revealBtn.classList.remove('hidden');
+        resetSingleBtn.classList.add('hidden');
+        expCard.classList.add('hidden');
+      }
+
+      // Nav buttons
+      document.getElementById('prev-btn').disabled = state.currentIndex === 0;
+      document.getElementById('next-btn').disabled = state.currentIndex === list.length - 1;
+    }
+
+    function selectOption(qId, optIdx) {
+      state.answers[qId] = optIdx;
+      saveProgress();
+      renderQuiz();
+    }
+
+    function toggleBookmarkCurrent() {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      const q = list[state.currentIndex];
+      if (state.bookmarks[q.id]) delete state.bookmarks[q.id];
+      else state.bookmarks[q.id] = true;
+      saveProgress();
+      renderQuiz();
+    }
+
+    /* =========================================================================
+       10. QUESTION MAP MODAL
+       ========================================================================= */
+    function openMapModal() {
+      const list = getFilteredQuestions();
+      const grid = document.getElementById('map-grid');
+      grid.innerHTML = '';
+
+      list.forEach((q, idx) => {
+        const ans = state.answers[q.id];
+        const bm = Boolean(state.bookmarks[q.id]);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let cls = 'h-10 rounded-xl text-xs font-extrabold transition flex items-center justify-center relative ';
+        if (typeof ans === 'number') {
+          cls += ans === q.answer
+            ? 'bg-emerald-500 text-white hover:bg-emerald-600'
+            : 'bg-rose-500 text-white hover:bg-rose-600';
+        } else {
+          cls += 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        }
+        if (bm) cls += ' ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-slate-900';
+        if (idx === state.currentIndex) cls += ' outline outline-2 outline-brand-600 outline-offset-2';
+
+        btn.className = cls;
+        btn.textContent = toPersianDigits(idx + 1);
+        btn.title = `فصل ${q.chapter} - تست ${q.num}: ${q.topic}`;
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          closeMapModal();
+          renderQuiz();
+        });
+        grid.appendChild(btn);
+      });
+
+      const modal = document.getElementById('map-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMapModal() {
+      const modal = document.getElementById('map-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* =========================================================================
+       11. TAB 2: STUDY & FOLLOW-UP RENDERER
+       ========================================================================= */
+    function renderStudyTab() {
+      const container = document.getElementById('study-content');
+      const query = state.studySearch.trim().toLowerCase();
+      const activeChapters = getActiveChapters();
+      const targetChapters = state.studyChapter === 'all'
+        ? activeChapters
+        : [Number(state.studyChapter)];
+
+      let html = '';
+      let matchCount = 0;
+
+      targetChapters.forEach(chId => {
+        const meta = CHAPTER_META.find(m => m.id === chId) || { title: `فصل ${chId}` };
+        const chLessons = Object.entries(lessons)
+          .filter(([, l]) => l.chapter === chId)
+          .filter(([, l]) => !query || l.title.toLowerCase().includes(query) || l.html.toLowerCase().includes(query));
+
+        const chFollowups = (followups[chId] || [])
+          .filter(item => !query || item.toLowerCase().includes(query));
+
+        if (chLessons.length === 0 && chFollowups.length === 0) return;
+        matchCount++;
+
+        html += `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 bg-gradient-to-l from-brand-50 to-indigo-50/50 dark:from-brand-950/40 dark:to-indigo-950/30 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <h2 class="text-sm sm:text-base font-extrabold text-brand-800 dark:text-brand-300">
+                فصل ${toPersianDigits(chId)}: ${meta.title}
+              </h2>
+              <button type="button" onclick="jumpToChapterQuiz(${chId})" class="px-3 py-1 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
+                تست‌زنی این فصل
+              </button>
+            </div>
+            <div class="p-4 sm:p-6 space-y-6">
+        `;
+
+        if (chLessons.length > 0) {
+          html += `
+            <div class="space-y-4">
+              <h3 class="text-xs sm:text-sm font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                درسنامه‌ها و جداول کلیدی
+              </h3>
+              <div class="space-y-3">
+                ${chLessons.map(([, l]) => `
+                  <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 p-4">
+                    <h4 class="text-sm font-extrabold text-slate-900 dark:text-white mb-2">${l.title}</h4>
+                    <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 lesson-html overflow-x-auto">${l.html}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        if (chFollowups.length > 0) {
+          html += `
+            <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <h3 class="text-xs sm:text-sm font-extrabold text-brand-700 dark:text-brand-300 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+                مرور سریع (Follow-up)
+              </h3>
+              <ol class="space-y-2">
+                ${chFollowups.map((item, i) => `
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 bg-brand-50/40 dark:bg-brand-950/20 border border-brand-100/80 dark:border-brand-900/40 rounded-xl p-3">
+                    <span class="w-6 h-6 rounded-lg bg-brand-600 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${toPersianDigits(i + 1)}</span>
+                    <span class="leading-7">${formatMixedText(item)}</span>
+                  </li>
+                `).join('')}
+              </ol>
+            </div>
+          `;
+        }
+
+        html += `</div></div>`;
+      });
+
+      if (matchCount === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center">
+            <p class="text-sm font-bold text-slate-600 dark:text-slate-300">نتیجه‌ای برای جستجوی شما یافت نشد.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = html;
+      }
+    }
+
+    window.jumpToChapterQuiz = function(chId) {
+      state.quizChapter = String(chId);
+      state.quizFilter = 'all';
+      state.currentIndex = 0;
+      document.getElementById('quiz-chapter-select').value = String(chId);
+      switchTab('quiz');
+    };
+
+    /* =========================================================================
+       12. TAB 3: ROADMAP & IMPORT/EXPORT
+       ========================================================================= */
+    function renderRoadmapTab() {
+      const grid = document.getElementById('roadmap-grid');
+      const activeChapters = new Set(getActiveChapters());
+      document.getElementById('roadmap-summary-badge').textContent = `${toPersianDigits(activeChapters.size)} از ۲۵ فصل فعال (${toPersianDigits(questions.length)} تست بارگذاری‌شده)`;
+
+      grid.innerHTML = CHAPTER_META.map(ch => {
+        const chQs = questions.filter(q => q.chapter === ch.id);
+        const isActive = chQs.length > 0;
+        const answeredCount = chQs.filter(q => typeof state.answers[q.id] === 'number').length;
+        const pct = isActive ? Math.round((answeredCount / chQs.length) * 100) : 0;
+
+        return `
+          <div ${isActive ? `onclick="jumpToChapterQuiz(${ch.id})"` : ''} class="rounded-2xl border p-4 transition flex flex-col justify-between gap-3 ${
+            isActive
+              ? 'bg-white dark:bg-slate-900 border-brand-200 dark:border-brand-800/70 hover:border-brand-500 cursor-pointer shadow-sm'
+              : 'bg-slate-50/70 dark:bg-slate-900/40 border-slate-200/70 dark:border-slate-800/70 opacity-75'
+          }">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold ${isActive ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400'}">فصل ${toPersianDigits(ch.id)}</span>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5 leading-snug">${ch.title}</h3>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold shrink-0 ${
+                isActive
+                  ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50'
+                  : 'bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+              }">${isActive ? 'فعال' : 'در انتظار'}</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                <span>${isActive ? `${toPersianDigits(answeredCount)} از ${toPersianDigits(chQs.length)} تست` : `${toPersianDigits(ch.total)} تست`}</span>
+                <span>${toPersianDigits(pct)}٪</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-brand-600 rounded-full transition-all" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function importChapterJson(rawText) {
+      try {
+        const data = JSON.parse(rawText);
+        const existingCustomRaw = localStorage.getItem(STORAGE_KEYS.CUSTOM_DATA);
+        const custom = existingCustomRaw ? JSON.parse(existingCustomRaw) : { questions: [], lessons: {}, followups: {} };
+
+        let addedQ = 0;
+        if (Array.isArray(data.questions)) {
+          const allIds = new Set(questions.map(q => q.id));
+          data.questions.forEach(q => {
+            if (q && q.id && q.q && Array.isArray(q.options) && !allIds.has(q.id)) {
+              custom.questions.push(q);
+              allIds.add(q.id);
+              addedQ++;
+            }
+          });
+        }
+        if (data.lessons && typeof data.lessons === 'object') {
+          Object.assign(custom.lessons, data.lessons);
+        }
+        if (data.followups && typeof data.followups === 'object') {
+          Object.assign(custom.followups, data.followups);
+        }
+
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_DATA, JSON.stringify(custom));
+        loadAllData();
+        populateChapterSelects();
+        renderGlobalStats();
+        renderRoadmapTab();
+        document.getElementById('import-chapter-textarea').value = '';
+        showToast(`${toPersianDigits(addedQ)} تست جدید با موفقیت اضافه شد!`);
+      } catch (err) {
+        showToast('فرمت JSON نامعتبر است. لطفاً ساختار فایل را بررسی کنید.');
+      }
+    }
+
+    /* =========================================================================
+       13. EVENT LISTENERS & INIT
+       ========================================================================= */
+    function bindEvents() {
+      // Main tabs
+      document.querySelectorAll('.main-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Quiz chapter & filters
+      document.getElementById('quiz-chapter-select').addEventListener('change', e => {
+        state.quizChapter = e.target.value;
+        state.currentIndex = 0;
+        renderQuiz();
+      });
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.quizFilter = btn.dataset.filter;
+          state.currentIndex = 0;
+          renderQuiz();
+        });
+      });
+
+      document.getElementById('clear-filter-btn').addEventListener('click', () => {
+        state.quizFilter = 'all';
+        state.currentIndex = 0;
+        renderQuiz();
+      });
+
+      // Quiz actions
+      document.getElementById('bookmark-btn').addEventListener('click', toggleBookmarkCurrent);
+
+      document.getElementById('reveal-btn').addEventListener('click', () => {
+        const list = getFilteredQuestions();
+        if (!list.length) return;
+        state.answers[list[state.currentIndex].id] = 'revealed';
+        saveProgress();
+        renderQuiz();
+      });
+
+      document.getElementById('reset-single-btn').addEventListener('click', () => {
+        const list = getFilteredQuestions();
+        if (!list.length) return;
+        delete state.answers[list[state.currentIndex].id];
+        saveProgress();
+        renderQuiz();
+      });
+
+      document.getElementById('toggle-linked-lesson-btn').addEventListener('click', () => {
+        const content = document.getElementById('linked-lesson-content');
+        const chevron = document.getElementById('linked-lesson-chevron');
+        content.classList.toggle('hidden');
+        chevron.classList.toggle('rotate-180');
+      });
+
+      document.getElementById('prev-btn').addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderQuiz();
+        }
+      });
+
+      document.getElementById('next-btn').addEventListener('click', () => {
+        const list = getFilteredQuestions();
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex++;
+          renderQuiz();
+        }
+      });
+
+      // Map modal
+      document.getElementById('open-map-btn').addEventListener('click', openMapModal);
+      document.getElementById('close-map-btn').addEventListener('click', closeMapModal);
+      document.getElementById('map-modal').addEventListener('click', e => {
+        if (e.target.id === 'map-modal') closeMapModal();
+      });
+
+      // Confirm modal
+      document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirm);
+      document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+        if (confirmCallback) confirmCallback();
+        closeConfirm();
+      });
+
+      // Reset chapter & reset all
+      document.getElementById('reset-chapter-btn').addEventListener('click', () => {
+        openConfirm('پاک کردن پاسخ‌های این بخش', 'آیا مطمئن هستید که می‌خواهید پاسخ‌های ثبت‌شده برای این بخش را پاک کنید؟', () => {
+          const pool = getChapterPool();
+          pool.forEach(q => delete state.answers[q.id]);
+          saveProgress();
+          renderQuiz();
+          showToast('پاسخ‌های این بخش پاک شد.');
+        });
+      });
+
+      document.getElementById('reset-all-btn').addEventListener('click', () => {
+        openConfirm('پاکسازی کل پاسخ‌ها', 'تمام پاسخ‌ها و نشان‌شده‌های شما پاک خواهد شد. آیا مطمئن هستید؟', () => {
+          state.answers = {};
+          state.bookmarks = {};
+          saveProgress();
+          renderGlobalStats();
+          renderRoadmapTab();
+          showToast('کل سابقه پاسخ‌دهی پاکسازی شد.');
+        });
+      });
+
+      // Study tab controls
+      document.getElementById('study-chapter-select').addEventListener('change', e => {
+        state.studyChapter = e.target.value;
+        renderStudyTab();
+      });
+      document.getElementById('study-search-input').addEventListener('input', e => {
+        state.studySearch = e.target.value;
+        renderStudyTab();
+      });
+
+      // Import Chapter JSON
+      document.getElementById('import-chapter-btn').addEventListener('click', () => {
+        const txt = document.getElementById('import-chapter-textarea').value.trim();
+        if (!txt) {
+          showToast('لطفاً متن JSON فصل را وارد کنید.');
+          return;
+        }
+        importChapterJson(txt);
+      });
+
+      document.getElementById('import-chapter-file').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => importChapterJson(ev.target.result);
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Export & Import Progress
+      document.getElementById('export-progress-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ answers: state.answers, bookmarks: state.bookmarks }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'qb_zanan1_progress.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('فایل پشتیبان پیشرفت دانلود شد.');
+      });
+
+      document.getElementById('import-progress-file').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            state.answers = parsed.answers || {};
+            state.bookmarks = parsed.bookmarks || {};
+            saveProgress();
+            renderGlobalStats();
+            renderRoadmapTab();
+            showToast('سابقه پیشرفت با موفقیت بازیابی شد.');
+          } catch (err) {
+            showToast('فایل پیشرفت نامعتبر است.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Keyboard shortcuts (only in quiz tab & not typing in input)
+      document.addEventListener('keydown', e => {
+        if (state.activeTab !== 'quiz') return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+        const list = getFilteredQuestions();
+        if (!list.length) return;
+        const q = list[state.currentIndex];
+
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          if (state.answers[q.id] === undefined) {
+            selectOption(q.id, Number(e.key) - 1);
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (state.currentIndex < list.length - 1) {
+            state.currentIndex++;
+            renderQuiz();
+          }
+        } else if (e.key === 'ArrowRight') {
+          if (state.currentIndex > 0) {
+            state.currentIndex--;
+            renderQuiz();
+          }
+        } else if (e.key.toLowerCase() === 'b') {
+          toggleBookmarkCurrent();
+        }
+      });
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      initTimer();
+
+      const packResults = await Promise.allSettled(BUILT_IN_PACK_URLS.map(fetchChapterPack));
+      let packLoadFailed = false;
+      for (const result of packResults) {
+        if (result.status === 'fulfilled') {
+          builtInPacks.push(result.value);
+        } else {
+          packLoadFailed = true;
+          console.error('Error loading chapter pack:', result.reason);
+        }
+      }
+
+      loadAllData();
+      populateChapterSelects();
+      bindEvents();
+      switchTab('quiz');
+      if (packLoadFailed) {
+        showToast('بعضی از فصل‌ها بارگذاری نشدند. صفحه را دوباره بارگذاری کنید.');
+      }
+    });
+  </script>
+</body>
+</html>
